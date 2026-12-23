@@ -1,182 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flags Ink — World Flags Coloring & Quiz Game</title>
-  <meta name="description" content="Discover Flags Ink, the ultimate educational coloring game to learn and master world flags!">
-  <style>
-    :root {
-      --primary: #4F46E5;
-      --primary-hover: #4338CA;
-      --bg: #0F172A;
-      --card-bg: #1E293B;
-      --text: #F8FAFC;
-      --text-muted: #94A3B8;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flags Ink — Flags Quiz &amp; Flag Coloring Game: Learn the World Flags</title>
+<meta name="description" content="Flags Ink is a free flags quiz and flag coloring game for Android. Colour the flags of every country, guess the flag against the clock, design your own flags and climb the world leaderboard. A fun geography game for all ages.">
+<link rel="canonical" href="https://ryadboubaker.com/flags-ink/">
+<meta name="theme-color" content="#FBFAF6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ink Learning Studios">
+<meta property="og:title" content="Flags Ink — colour, guess and master the flags of the world">
+<meta property="og:description" content="A free flags quiz and flag coloring game: learn every country's flag, guess against the clock and design your own.">
+<meta property="og:url" content="https://ryadboubaker.com/flags-ink/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../studio.css">
+<style>
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin: 8px 0 8px; }
+  .hero .name { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+  .hero .name img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 3px 10px rgba(46,42,59,.18); }
+  .hero h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); }
+  .hero .tag { font-size: 1.2rem; color: var(--ink-soft); margin: 0 0 20px; }
+  .hero .free { display: block; color: var(--ink-soft); font-size: .95rem; margin-top: 12px; }
+  .hero .art { background: #ECEBFD; border-radius: 26px; padding: 18px; }
+  .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .modes .card { margin: 0; }
+  .modes h3 { font-size: 1.15rem; margin: 0 0 6px; color: var(--indigo-deep); }
+  .modes p { margin: 0; color: var(--ink-soft); }
+  .crumbs { font-size: .95rem; margin: 0 0 20px; }
+  .crumbs a { text-decoration: none; font-weight: 700; color: var(--indigo-deep); }
+  .faq summary { color: var(--ink); }
+  @media (max-width: 720px) { .hero, .modes { grid-template-columns: 1fr; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MobileApplication", "VideoGame"],
+      "@id": "https://ryadboubaker.com/flags-ink/#app",
+      "name": "Flags Ink",
+      "alternateName": ["Flags Quiz: Color & Build", "Flag Quiz: Coloring & Maker"],
+      "description": "A flags quiz and flag coloring game: colour the flags of every country region by region, guess the flag against the clock, design your own flags in the Flag Studio and climb the world leaderboard.",
+      "url": "https://ryadboubaker.com/flags-ink/",
+      "image": "https://ryadboubaker.com/flags-ink/art.svg",
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Educational",
+      "genre": ["Trivia", "Educational", "Geography"],
+      "gamePlatform": "Android",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink",
+      "sameAs": ["https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@type": "Organization", "name": "Ink Learning Studios", "url": "https://ryadboubaker.com/" },
+      "publisher": { "@type": "Organization", "name": "Ink Learning Studios", "url": "https://ryadboubaker.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Ink Learning Studios", "item": "https://ryadboubaker.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Flags Ink", "item": "https://ryadboubaker.com/flags-ink/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Flags Ink free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Flags Ink is free to play on Android and contains ads. You can play without creating an account." } },
+        { "@type": "Question", "name": "Is it a good way to learn the flags of the world?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Colouring a flag region by region makes you look at every stripe, star and colour, which is how the flag stays in memory. The quiz then checks what you remember." } },
+        { "@type": "Question", "name": "Can kids play Flags Ink?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The game needs no typing and no account, and it suits curious kids as well as geography fans." } },
+        { "@type": "Question", "name": "Can I make my own flag?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Flag Studio lets you design your own flags and keep them on your phone." } }
+      ]
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 3rem 1rem 2rem;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .logo {
-      font-size: 2.8rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #6366F1, #A855F7, #EC4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-    }
-
-    .tagline {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    main {
-      flex: 1;
-      max-width: 800px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 1rem 2rem;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border-radius: 1rem;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      margin: 2rem 0;
-    }
-
-    .feature-item {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 1.25rem;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .feature-item h3 {
-      color: #6366F1;
-      margin-bottom: 0.5rem;
-      font-size: 1.1rem;
-    }
-
-    .btn-container {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: var(--primary);
-      color: white;
-      padding: 0.9rem 2rem;
-      border-radius: 0.5rem;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn:hover {
-      background-color: var(--primary-hover);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: var(--text-muted);
-      text-decoration: underline;
-      margin: 0 0.5rem;
-    }
-
-    footer a:hover {
-      color: var(--text);
-    }
-  </style>
+  ]
+}
+</script>
 </head>
 <body>
+<main>
+<p class="crumbs"><a href="../">← Ink Learning Studios</a></p>
 
-  <header>
-    <div class="logo">🎨 Flags Ink</div>
-    <p class="tagline">Color, discover, and master flags from all over the world!</p>
-  </header>
+<section class="hero">
+  <div>
+    <div class="name"><img src="icon.svg" alt="" width="72" height="72"><h1>Flags Ink</h1></div>
+    <p class="tag">The flags quiz you colour in yourself. Learn the flags of every country of the world, one stripe at a time.</p>
+    <a class="btn" style="--btn:#3E37B8; --btn-lip:#2C2788" href="https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink&amp;referrer=utm_source%3Dsite%26utm_medium%3Dflags_page">Get it on Google Play</a>
+    <span class="free">Free on Android · no account needed</span>
+  </div>
+  <div class="art"><img src="art.svg" alt="World flags on cards: France, Japan, Italy, Germany, Nigeria and Sweden" width="600" height="420"></div>
+</section>
 
-  <main>
-    <div class="card">
-      <h2>About the Game</h2>
-      <p style="margin-top: 0.5rem;">
-        <strong>Flags Ink</strong> is a fun and educational mobile game designed to help you learn geography through interactive coloring and quizzes. Fill in flag regions with accuracy, test your speed in Blitz Mode, and build your flag collection!
-      </p>
+<section class="block">
+  <div class="card">
+    <p>Flags Ink is a geography game about the flags of the world. Instead of just guessing, you colour each flag region by region, and that is what makes it stick: the next time you see the flag, you remember drawing it. Then the flag quiz checks what you know, against the clock.</p>
+    <p style="margin:0">It works for a five-minute break, for a kid learning the countries of the world, or for anyone who wants to finally tell Chad from Romania.</p>
+  </div>
+</section>
 
-      <div class="features">
-        <div class="feature-item">
-          <h3>🎯 Adventure Mode</h3>
-          <p>Color every flag section carefully to unlock new countries and expand your geographical knowledge.</p>
-        </div>
-        <div class="feature-item">
-          <h3>⚡ Blitz Mode</h3>
-          <p>Challenge the clock, guess flags quickly, and push your high score to the limit.</p>
-        </div>
-        <div class="feature-item">
-          <h3>💡 Visual Learning</h3>
-          <p>An intuitive and rewarding way to memorize national colors and flag designs effortlessly.</p>
-        </div>
-      </div>
+<section class="block">
+  <h2>How you play</h2>
+  <div class="modes">
+    <div class="card"><h3>Colour the flags</h3><p>Fill every part of a flag with the right colour to unlock new countries, region by region across the world map.</p></div>
+    <div class="card"><h3>Flag quiz against the clock</h3><p>Guess the flag as fast as you can, beat your high score and earn XP to climb the world leaderboard.</p></div>
+    <div class="card"><h3>Flag Studio</h3><p>Design your own flags with stripes, shapes and symbols, and keep your creations.</p></div>
+    <div class="card"><h3>Events and rankings</h3><p>Seasonal events, rankings by country and rewards for coming back.</p></div>
+  </div>
+</section>
 
-      <div class="btn-container">
-        <a href="https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink" class="btn" target="_blank" rel="noopener">
-          Get it on Google Play
-        </a>
-      </div>
-    </div>
-  </main>
+<section class="block faq">
+  <h2>Questions</h2>
+  <details><summary>Is Flags Ink free?</summary><p>Yes. Free to play on Android, with ads. You can play without creating an account.</p></details>
+  <details><summary>Is it a good way to learn the flags of the world?</summary><p>Yes. Colouring a flag region by region makes you look at every stripe, star and colour, which is how it stays in memory. The quiz then checks what you remember.</p></details>
+  <details><summary>Can kids play Flags Ink?</summary><p>Yes. No typing, no account, and it suits curious kids as well as geography fans.</p></details>
+  <details><summary>Can I make my own flag?</summary><p>Yes. The Flag Studio lets you design your own flags and keep them on your phone.</p></details>
+</section>
 
-  <footer>
-    <p>&copy; 2026 Flags Ink. All rights reserved.</p>
-    <p style="margin-top: 0.5rem;">
-      <a href="../privacy.html">Privacy Policy</a> |
-      <a href="delete.html">Delete my data</a> |
-      <a href="../">Ink Learning Studios</a>
-    </p>
-  </footer>
+<section class="block other">
+  <div class="card">
+    <p lang="fr"><b>En français</b> — Flags Ink est un quiz des drapeaux et un jeu de coloriage : colorie les drapeaux de tous les pays du monde, devine le drapeau contre la montre et crée tes propres drapeaux. Un jeu de géographie gratuit sur Android.</p>
+    <p lang="pt-BR" style="margin:0"><b>Em português</b> — Flags Ink é um quiz de bandeiras e jogo de colorir: pinte as bandeiras de todos os países do mundo, adivinhe a bandeira contra o relógio e crie suas próprias bandeiras. Um jogo de geografia grátis no Android.</p>
+  </div>
+</section>
 
+<footer>
+  <p><a href="../privacy.html">Privacy policy</a><a href="delete.html">Delete my data</a><a href="mailto:ryad.iv@gmail.com?subject=Flags%20Ink">Contact</a></p>
+  <p>© 2026 <a href="../">Ink Learning Studios</a></p>
+</footer>
+</main>
 </body>
 </html>

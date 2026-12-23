@@ -3,52 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ink Learning Studios</title>
-<meta name="description" content="Small, hand-made games for Android by Ink Learning Studios: Flags Ink and Zipstache.">
-<style>
-  :root { --paper:#FAF9F5; --ink:#24222B; --soft:#6A6774; --line:#E6E3DA; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.6; }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 16px 64px; }
-  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .sub { color: var(--soft); margin: 0 0 40px; }
-  .app { display:flex; gap:18px; align-items:flex-start; padding: 22px 0; border-top: 1px solid var(--line); }
-  .app:last-of-type { border-bottom: 1px solid var(--line); }
-  .dot { flex: none; width: 44px; height: 44px; border-radius: 14px; }
-  .app h2 { margin: 0 0 4px; font-size: 1.25rem; }
-  .app h2 a { color: var(--ink); text-decoration: none; }
-  .app h2 a:hover, .app h2 a:focus-visible { text-decoration: underline; }
-  .app p { margin: 0 0 8px; color: var(--soft); }
-  .links a { color: var(--ink); margin-right: 16px; font-size: .95rem; }
-  a:focus-visible { outline: 3px solid #8CC26A; outline-offset: 2px; }
-  footer { margin-top: 40px; color: var(--soft); font-size: .9rem; }
-  footer a { color: var(--soft); }
-</style>
+<title>Ink Learning Studios — Zip Puzzle &amp; Flags Quiz Games for Android</title>
+<meta name="description" content="Ink Learning Studios makes cozy, hand-made mobile games: Zipstache, a zip number-path logic puzzle with a kitten, and Flags Ink, a world flags quiz and coloring game. Free on Google Play.">
+<link rel="canonical" href="https://ryadboubaker.com/">
+<meta name="theme-color" content="#FBFAF6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ink Learning Studios">
+<meta property="og:title" content="Ink Learning Studios — cozy puzzle and geography games">
+<meta property="og:description" content="Zipstache, the zip puzzle with a kitten, and Flags Ink, the world flags quiz and coloring game. Free on Android.">
+<meta property="og:url" content="https://ryadboubaker.com/">
+<meta property="og:image" content="https://ryadboubaker.com/Zipstache/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="Zipstache/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="Zipstache/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ryadboubaker.com/#studio",
+      "name": "Ink Learning Studios",
+      "url": "https://ryadboubaker.com/",
+      "logo": "https://ryadboubaker.com/Zipstache/icon-512.png",
+      "founder": { "@type": "Person", "name": "Riadh Boubaker" },
+      "email": "ryad.iv@gmail.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ryadboubaker.com/#site",
+      "name": "Ink Learning Studios",
+      "url": "https://ryadboubaker.com/",
+      "publisher": { "@id": "https://ryadboubaker.com/#studio" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Games by Ink Learning Studios",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "url": "https://ryadboubaker.com/Zipstache/" },
+        { "@type": "ListItem", "position": 2, "url": "https://ryadboubaker.com/flags-ink/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <main>
-  <h1>Ink Learning Studios</h1>
-  <p class="sub">Small, hand-made games for Android.</p>
 
-  <section class="app">
-    <span class="dot" style="background:#8CC26A" aria-hidden="true"></span>
-    <div>
-      <h2><a href="Zipstache/">Zipstache</a></h2>
-      <p>A cozy path puzzle with Pistache the kitten. Draw his walk across every tile.</p>
-      <p class="links"><a href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache">Google Play</a><a href="Zipstache/privacy.html">Privacy</a></p>
+<header class="top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">Ink</span>Ink Learning Studios</a>
+  <nav aria-label="Games"><a href="Zipstache/">Zipstache</a><a href="flags-ink/">Flags Ink</a></nav>
+</header>
+
+<section class="intro">
+  <h1>Small games, made with care.</h1>
+  <p>Ink Learning Studios is an independent studio making cozy mobile games that are easy to learn and good for your brain: a zip number-path logic puzzle with a kitten, and a world flags quiz you colour in yourself.</p>
+</section>
+
+<div class="games">
+
+  <article class="game" style="--tint:#EEF6E7">
+    <a class="art" href="Zipstache/" aria-label="Zipstache"><img src="Zipstache/board.webp" alt="Zipstache zip puzzle: Pistache the kitten draws one yarn path through numbered tiles" width="1200" height="628"></a>
+    <div class="body">
+      <div class="head">
+        <img src="Zipstache/icon.webp" alt="" width="64" height="64">
+        <div><h2><a href="Zipstache/">Zipstache</a></h2><p class="kind">Zip puzzle · number path · logic game</p></div>
+      </div>
+      <p>Draw one line through every tile and connect the numbers in order. A cozy zip puzzle and daily brain game with Pistache the kitten.</p>
+      <ul>
+        <li>800+ logic puzzles, one solution each</li>
+        <li>A new daily puzzle, the same for everyone</li>
+        <li>Duels and live races with friends</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome">Get it on Google Play</a>
+        <a class="more" href="Zipstache/">About the game ›</a>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="app">
-    <span class="dot" style="background:#6366F1" aria-hidden="true"></span>
-    <div>
-      <h2><a href="flags-ink/">Flags Ink</a></h2>
-      <p>Colour, discover and master the flags of the world.</p>
-      <p class="links"><a href="https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink">Google Play</a><a href="privacy.html">Privacy</a></p>
+  <article class="game" style="--tint:#ECEBFD; --dot:#5B54E8">
+    <a class="art" href="flags-ink/" aria-label="Flags Ink"><img src="flags-ink/art.svg" alt="World flags to learn and colour in Flags Ink" width="600" height="420"></a>
+    <div class="body">
+      <div class="head">
+        <img src="flags-ink/icon.svg" alt="" width="64" height="64">
+        <div><h2><a href="flags-ink/">Flags Ink</a></h2><p class="kind">Flags quiz · flag colouring · geography</p></div>
+      </div>
+      <p>Learn the flags of the world by colouring them in, then test yourself in fast flag quizzes. A fun geography game for kids and grown-ups.</p>
+      <ul>
+        <li>Colour every flag, region by region</li>
+        <li>Guess the flag against the clock</li>
+        <li>Design your own flags in the Flag Studio</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" style="--btn:#3E37B8; --btn-lip:#2C2788" href="https://play.google.com/store/apps/details?id=com.inktalelearning.flagsink&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome">Get it on Google Play</a>
+        <a class="more" style="color:#3E37B8" href="flags-ink/">About the game ›</a>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <footer>Contact: <a href="mailto:ryad.iv@gmail.com">ryad.iv@gmail.com</a> · © 2026 Ink Learning Studios</footer>
+</div>
+
+<section class="about" aria-label="How we make games">
+  <div><h3>Easy to learn</h3><p>Every game explains itself in a few seconds, then keeps you thinking.</p></div>
+  <div><h3>Fair and free</h3><p>Free to play, no lives or energy timers. Ads stay out of your way.</p></div>
+  <div><h3>For all ages</h3><p>Gentle rules and colourful worlds, for kids and grown-ups alike.</p></div>
+</section>
+
+<footer>
+  <p>Ink Learning Studios · independent game studio by Riadh Boubaker</p>
+  <p><a href="mailto:ryad.iv@gmail.com">Contact</a><a href="Zipstache/privacy.html">Zipstache privacy</a><a href="privacy.html">Flags Ink privacy</a></p>
+  <p>© 2026 Ink Learning Studios</p>
+</footer>
 </main>
 </body>
 </html>

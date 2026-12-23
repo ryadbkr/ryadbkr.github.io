@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zipstache — Cozy Cat Puzzle</title>
-<meta name="description" content="Draw one line through every tile and help Pistache the kitten get his bowl back. 185+ cozy logic puzzles, a new walk every day. Free on Android.">
-<meta property="og:title" content="Zipstache — Cozy Cat Puzzle">
-<meta property="og:description" content="One line. One kitten. 185+ cozy logic puzzles, a new walk every day. Free on Google Play.">
+<title>Zipstache — Zip Puzzle Game: Number Path Logic Puzzle with a Cat</title>
+<meta name="description" content="Zipstache is a free zip puzzle game for Android: draw one path, connect the numbers in order and fill every tile. 800+ cozy logic puzzles with Pistache the kitten, a daily puzzle and live duels with friends.">
+<link rel="canonical" href="https://ryadboubaker.com/Zipstache/">
+<link rel="icon" href="icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="theme-color" content="#FBFAF6">
+<meta property="og:title" content="Zipstache — the zip puzzle with a kitten">
+<meta property="og:description" content="One line. One kitten. 800+ zip logic puzzles, a daily puzzle and duels with friends. Free on Google Play.">
 <meta property="og:image" content="https://ryadboubaker.com/Zipstache/og.jpg">
 <meta property="og:url" content="https://ryadboubaker.com/Zipstache/">
 <meta property="og:type" content="website">
@@ -15,6 +19,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MobileApplication", "VideoGame"],
+      "@id": "https://ryadboubaker.com/Zipstache/#app",
+      "name": "Zipstache",
+      "alternateName": ["Zip Puzzle Game: Number Path", "Puzzle Zip : Jeu de Logique", "Zip Puzzle: Jogo de Lógica"],
+      "description": "A cozy zip puzzle game: draw one path through every tile and connect the numbered bowls in order. 800+ logic puzzles with Pistache the kitten, a daily puzzle, a weekly ranking and live duels with friends.",
+      "url": "https://ryadboubaker.com/Zipstache/",
+      "image": "https://ryadboubaker.com/Zipstache/og.jpg",
+      "screenshot": ["https://ryadboubaker.com/Zipstache/board.webp", "https://ryadboubaker.com/Zipstache/wall.webp"],
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Puzzle",
+      "genre": ["Puzzle", "Logic puzzle", "Brain game"],
+      "gamePlatform": "Android",
+      "playMode": ["SinglePlayer", "MultiPlayer"],
+      "inLanguage": ["en", "fr", "pt-BR"],
+      "installUrl": "https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache",
+      "sameAs": ["https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@type": "Organization", "name": "Ink Learning Studios", "url": "https://ryadboubaker.com/" },
+      "publisher": { "@type": "Organization", "name": "Ink Learning Studios", "url": "https://ryadboubaker.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Ink Learning Studios", "item": "https://ryadboubaker.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Zipstache", "item": "https://ryadboubaker.com/Zipstache/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do you play a zip puzzle?", "acceptedAnswer": { "@type": "Answer", "text": "Draw one continuous path from the start, through every tile of the grid exactly once, connecting the numbers in order: 1, 2, 3 and so on, and finish on the last number. In Zipstache the path is Pistache's walk and the numbers are his food bowls." } },
+        { "@type": "Question", "name": "Is Zipstache free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Zipstache is free to play on Android and contains ads. There are no lives and no energy to wait for." } },
+        { "@type": "Question", "name": "Is there a daily puzzle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A new daily puzzle every day, the same grid for every player, plus a weekly challenge of five puzzles and a weekly leaderboard." } },
+        { "@type": "Question", "name": "Can I play against my friends?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add a friend with a six-character code, challenge them on the same puzzle, or start a live race with up to four friends on the same grid at the same moment." } },
+        { "@type": "Question", "name": "What if I get stuck?", "acceptedAnswer": { "@type": "Answer", "text": "Undo and restart are always free. A hint shows the next tiles of the path; you collect hints by coming back every day." } },
+        { "@type": "Question", "name": "Which languages is Zipstache in?", "acceptedAnswer": { "@type": "Answer", "text": "English, French and Brazilian Portuguese." } }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   .hero { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; margin: 8px 0 28px; }
   .hero h1 { font-size: clamp(2.4rem, 8vw, 3.4rem); margin: 0; }
@@ -38,18 +89,19 @@
 </head>
 <body>
 <main>
+<p class="crumbs"><a href="../">← Ink Learning Studios</a></p>
 
 <section class="hero">
   <div>
     <h1>Zipstache</h1>
-    <p class="tag">One line. One kitten. Draw Pistache's walk through every tile and get his bowl back.</p>
-    <a class="soon" href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&amp;utm_source=site&amp;utm_medium=web">Get it on Google Play</a>
+    <p class="tag">The zip puzzle with a kitten. Draw one line through every tile, connect the numbers in order and get Pistache's bowl back.</p>
+    <a class="soon" href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&amp;referrer=utm_source%3Dsite%26utm_medium%3Dzipstache_page">Get it on Google Play</a>
     <span class="free">Free on Android · English, Français, Português (Brasil)</span>
   </div>
   <img src="pistache.webp" alt="Pistache, a ginger kitten with a little green spot on his cheek" width="463" height="720">
 </section>
 
-<img class="shot" src="board.webp" alt="Pistache pulling his yarn along a numbered path across a pastel puzzle board" width="1200" height="628">
+<img class="shot" src="board.webp" alt="A Zipstache zip puzzle: Pistache pulls his yarn along one number path across a pastel grid" width="1200" height="628">
 
 <div class="card">
 <p>This is Pistache. Ginger kitten, little green spot on his cheek, new in a little house. Biscotte the mouse lived there first, and she has hidden his bowls. You draw his walk with one finger to find them.</p>
@@ -60,25 +112,42 @@
   <li>reach the bowls in order, 1, 2, 3…</li>
   <li>and end on the last bowl.</li>
 </ul>
-<p>You'll get it in ten seconds. You'll still be thinking about it at dinner. Every puzzle has exactly one solution, and logic always gets you there — no luck, no timer that punishes you, no lives to lose.</p>
+<p>You'll get it in ten seconds. You'll still be thinking about it at dinner. It is a zip puzzle, a number-path logic puzzle: every grid has exactly one solution, and logic always gets you there. No luck, no timer that punishes you, no lives to lose.</p>
 </div>
 
 <div class="card">
 <h2>What's inside</h2>
 <ul class="inside">
-  <li><b>185+ walks</b> across seven rooms of the house, from the garden to the library, each room bringing one new idea: rooms, tunnels, hidden bowls, clocks, and Biscotte herself running across the board.</li>
-  <li><b>A new walk every day</b>, the same for everyone, and a weekly five-walk challenge from Biscotte.</li>
+  <li><b>800+ zip puzzles</b>: seven rooms of the house, from the garden to the library, then the whole neighbourhood. Each chapter brings one new idea: rooms, tunnels, hidden bowls, clocks, and Biscotte the mouse running across the board.</li>
+  <li><b>A daily puzzle</b>, the same grid for everyone, a weekly five-puzzle challenge from Biscotte and a weekly leaderboard.</li>
+  <li><b>Duels with friends</b>: add a friend with a code, race the same puzzle, or start a live race with up to four friends. You see how far they are, never their path.</li>
   <li><b>Three fish per walk</b>: one for finishing, one for speed, one for a perfect run with no going back.</li>
-  <li><b>Pistache's photo wall</b>: win snapshots of his life in the house, frame them, and dress your board in seasonal themes.</li>
+  <li><b>Pistache's photo wall</b>: win snapshots of his life in the house, and dress your board in seasonal themes.</li>
   <li><b>Golden doors</b>: an optional, harder trial at the end of each chapter, for those who want more.</li>
 </ul>
 </div>
 
 <img class="shot" src="wall.webp" alt="Pistache pointing at his photo wall, snapshots hung on a cord with wooden pegs" width="1200" height="628" loading="lazy">
 
+<div class="card faq">
+<h2>Questions</h2>
+<h3>How do you play a zip puzzle?</h3>
+<p>Draw one continuous path from the start, through every tile of the grid exactly once, connecting the numbers in order, and finish on the last number. In Zipstache the path is Pistache's walk and the numbers are his food bowls.</p>
+<h3>Is Zipstache free?</h3>
+<p>Yes. Free to play on Android, with ads. No lives, no energy to wait for.</p>
+<h3>Is there a daily puzzle?</h3>
+<p>Yes: a new one every day, the same grid for every player, plus a weekly challenge and leaderboard.</p>
+<h3>Can I play against my friends?</h3>
+<p>Yes. Add a friend with a six-character code, challenge them on the same puzzle, or race up to four friends live on the same grid.</p>
+<h3>What if I get stuck?</h3>
+<p>Undo and restart are always free. A hint shows the next tiles of the path, and you collect hints by coming back every day.</p>
+<h3>Which languages is Zipstache in?</h3>
+<p>English, French and Brazilian Portuguese.</p>
+</div>
+
 <div class="card other">
-<p lang="fr"><b>En français</b> — trace la balade de Pistache sur chaque case : pars de Pistache, passe par toutes les cases une seule fois, mange dans les gamelles dans l'ordre et termine sur la dernière. Plus de 185 balades, une nouvelle chaque jour, une seule solution, jamais de hasard. Gratuit sur Android.</p>
-<p lang="pt-BR"><b>Em português</b> — trace o passeio do Pistache por todas as casinhas: comece no Pistache, passe por cada casinha uma vez só, visite as tigelas em ordem e termine na última. Mais de 185 passeios, um novo todo dia, uma única solução. Grátis no Android.</p>
+<p lang="fr"><b>En français</b> — Zipstache, le puzzle zip avec un chaton : trace la balade de Pistache sur chaque case : pars de Pistache, passe par toutes les cases une seule fois, mange dans les gamelles dans l'ordre et termine sur la dernière. Un puzzle zip et un jeu de logique : plus de 800 grilles, un casse-tête quotidien, des duels entre amis, une seule solution, jamais de hasard. Gratuit sur Android.</p>
+<p lang="pt-BR"><b>Em português</b> — Zipstache, o quebra-cabeça zip com um gatinho: trace o passeio do Pistache por todas as casinhas: comece no Pistache, passe por cada casinha uma vez só, visite as tigelas em ordem e termine na última. Um quebra-cabeça zip e jogo de lógica: mais de 800 tabuleiros, um desafio novo todo dia, duelos com amigos e uma única solução. Grátis no Android.</p>
 </div>
 
 <footer>
