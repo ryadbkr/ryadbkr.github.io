@@ -19,23 +19,27 @@
 
 <section id="en" lang="en">
 <h1>Privacy policy — Lockstep</h1>
-<p class="muted">Last updated: 22 November 2026</p>
-<p>Lockstep is an English word-ladder game published by <strong>Ink Learning Studios</strong>. You go from one word to another by changing one letter at a time. The game can be played without creating anything; signing in is optional. Here is, plainly, what it does with data.</p>
+<p class="muted">Last updated: 25 December 2026</p>
+<p>Lockstep is a word-ladder game in English, French and Arabic, published by <strong>Ink Learning Studios</strong>. You go from one word to another by changing one letter at a time. The game can be played without signing in; signing in is optional and only needed for the ranking, friends, playing together and duels. Here is, plainly, what it does with data.</p>
 <h2>On your phone</h2>
-<p>The puzzles you played, your ladders, your stars, your points and your settings are stored on your phone.</p>
+<p>The puzzles you played, your ladders, your stars and points, your settings, the nickname you type, your friend list, the country you chose and your reminder time are stored on your phone.</p>
 <h2>Google Play Games</h2>
-<p>If you use Google Play Games, the game connects to your Play Games profile to sign you in and to show the Play Games leaderboards. Google keeps this data in your account; you can delete it from your Play Games profile.</p>
+<p>If you sign in, the game uses your Google Play Games profile to identify you and to show the Play Games leaderboards. Google keeps this data in your account; you can delete it from your Play Games profile.</p>
 <h2>Your account with us and the ranking</h2>
-<p>To show you in the game's ranking (today, this week, all time) and to find your progress on a new phone, the game creates an account with us in Firebase Authentication, signed in through Google Play Games or through the Google account you choose. Firebase keeps an account identifier and the name and e-mail address of that Google account; nobody but us sees them.</p>
-<p>In the ranking, other players see only your nickname, your points and your results (number of moves and time on the daily challenge). These are kept in Cloud Firestore with your account identifier. You can leave the ranking at any time from the ranking page, and your line is deleted with your account.</p>
-<h2>Playing with friends</h2>
-<p>A room is opened with a code or a link that you choose to share. While you play in a room, the shared puzzle, the words played and the nickname of each player are kept in Cloud Firestore so that everyone in the room sees the same game. There is no chat. Rooms are deleted automatically after a few days.</p>
-<h2>Measurement and crash reports (Firebase)</h2>
-<p>We use Google Analytics for Firebase to learn how the puzzles are played (puzzles opened and solved, hints used, shares) and Firebase Crashlytics for crash reports. They use device and app-instance identifiers and contain nothing that identifies you by name. Firebase Remote Config lets us adjust the game, for example the daily puzzles, without an app update.</p>
+<p>When you sign in, the game creates an account with us in Firebase Authentication, linked to your Play Games profile. Firebase keeps an account identifier and your Play Games identifier and name; nobody but us sees them.</p>
+<p>In the ranking, other players see your nickname (the one you type, otherwise your Play Games name, otherwise a nickname made up by the game), your points, your daily-challenge result (number of moves and time) and, if you chose one, your country's flag. These are kept in Cloud Firestore with your account identifier and are deleted with your account. Nicknames are filtered; any player can report a nickname, and the report (the two players' identifiers) is kept until we have reviewed it.</p>
+<h2>Friends</h2>
+<p>Each player has a friend code. Entering someone's code makes you friends on both sides; the link (your two account identifiers) is kept in Cloud Firestore. The game never reads your contacts.</p>
+<h2>Playing together and duels</h2>
+<p>In "Play together", two friends build one ladder, taking turns. In a duel, two players — a friend, or a random opponent playing in the same language — solve the same puzzle, each when they like; our server compares the results and updates each player's duel rating, shown in the duel ranking (nickname, rating, wins, losses and draws). For this, the puzzle, the words played, the results and each player's nickname are kept in Cloud Firestore. There is no chat. A shared ladder is deleted once it ends; a duel is deleted 30 days after it ends.</p>
+<h2>Notifications</h2>
+<p>If you allow notifications, the game can remind you of the daily challenge (this reminder is scheduled on your phone; nothing is sent to us) and tell you when it is your turn in a shared ladder or a duel. For these, Firebase Cloud Messaging gives your phone a token, which we keep with your account identifier so that our server (Firebase Cloud Functions) can send the notification. You can turn notifications off in your phone's settings; the token is deleted with your account.</p>
+<h2>Measurement, crash reports and settings (Firebase)</h2>
+<p>We use Google Analytics for Firebase to learn how the puzzles are played (puzzles opened and solved, hints used, words tried, shares) and Firebase Crashlytics for crash reports. They use device and app-instance identifiers and contain nothing that identifies you by name. Firebase Remote Config lets us switch parts of the game on or off without an app update (for example duels in one country); it uses an app-instance identifier and an approximate country derived from the IP address.</p>
 <h2>Ads (Google AdMob)</h2>
-<p>The game shows two kinds of ads: videos you choose to watch, for a hint or to open another puzzle, and full-screen ads between some puzzles. Google AdMob serves them and uses your device's advertising ID and an approximate location derived from the IP address to serve and measure the ads and to prevent fraud. In the EEA, the UK and Switzerland your consent is asked first; you can change it at any time in the game's settings (Privacy and ads options). You can also reset or delete the advertising ID in your phone's settings.</p>
+<p>The game shows two kinds of ads: videos you choose to watch, for a hint or to open the next level, and full-screen ads between some levels. Google AdMob serves them and uses your device's advertising ID and an approximate location derived from the IP address to serve and measure the ads and to prevent fraud. In the EEA, the UK and Switzerland your consent is asked first; you can change it at any time in the game's settings (Privacy and ads options). You can also reset or delete the advertising ID in your phone's settings.</p>
 <h2>Sharing</h2>
-<p>"Share result" opens your phone's share menu; you choose where the text goes. It shows coloured squares and your score, never the words of the solution.</p>
+<p>"Share" opens your phone's share menu; you choose where the text goes. A daily result shows coloured squares and your score, never the words of the solution. An invitation shows your friend code and a link to the game.</p>
 <h2>Who processes the data</h2>
 <p>Google (Firebase, AdMob, Play Games) processes this data on our behalf under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Data is encrypted in transit. We sell no data.</p>
 <h2>Deleting your data</h2>
@@ -48,23 +52,27 @@
 
 <section id="fr" lang="fr">
 <h1>Politique de confidentialité — Lockstep</h1>
-<p class="muted">Mise à jour : 22 novembre 2026</p>
-<p>Lockstep est un jeu d'échelle de mots en anglais édité par <strong>Ink Learning Studios</strong>. On passe d'un mot à un autre en changeant une lettre à la fois. Le jeu se joue sans rien créer ; la connexion est facultative. Voici simplement ce qu'il fait des données.</p>
+<p class="muted">Mise à jour : 25 décembre 2026</p>
+<p>Lockstep est un jeu d'échelle de mots en anglais, en français et en arabe, édité par <strong>Ink Learning Studios</strong>. On passe d'un mot à un autre en changeant une lettre à la fois. Le jeu se joue sans connexion ; la connexion est facultative et ne sert qu'au classement, aux amis, au jeu à deux et aux duels. Voici simplement ce qu'il fait des données.</p>
 <h2>Sur ton téléphone</h2>
-<p>Les énigmes jouées, tes échelles, tes étoiles, tes points et tes réglages sont enregistrés sur ton téléphone.</p>
+<p>Les énigmes jouées, tes échelles, tes étoiles et tes points, tes réglages, le pseudo que tu tapes, ta liste d'amis, le pays choisi et l'heure de ton rappel sont enregistrés sur ton téléphone.</p>
 <h2>Google Play Games</h2>
-<p>Si tu utilises Google Play Games, le jeu se connecte à ton profil Play Games pour t'identifier et afficher les classements Play Games. Google conserve ces données dans ton compte ; tu peux les supprimer depuis ton profil Play Games.</p>
+<p>Si tu te connectes, le jeu utilise ton profil Google Play Games pour t'identifier et afficher les classements Play Games. Google conserve ces données dans ton compte ; tu peux les supprimer depuis ton profil Play Games.</p>
 <h2>Ton compte chez nous et le classement</h2>
-<p>Pour t'afficher dans le classement du jeu (aujourd'hui, la semaine, tout le temps) et retrouver ta progression sur un nouveau téléphone, le jeu crée un compte chez nous dans Firebase Authentication, connecté par Google Play Games ou par le compte Google que tu choisis. Firebase garde un identifiant de compte ainsi que le nom et l'adresse e-mail de ce compte Google ; personne d'autre que nous ne les voit.</p>
-<p>Dans le classement, les autres joueurs ne voient que ton pseudo, tes points et tes résultats (nombre de coups et temps au défi du jour). Ils sont gardés dans Cloud Firestore avec l'identifiant de ton compte. Tu peux quitter le classement à tout moment depuis sa page, et ta ligne est supprimée avec ton compte.</p>
-<h2>Jouer entre amis</h2>
-<p>Une salle s'ouvre avec un code ou un lien que tu choisis de partager. Pendant une partie en salle, l'énigme commune, les mots joués et le pseudo de chaque joueur sont gardés dans Cloud Firestore pour que tout le monde voie la même partie. Il n'y a pas de messagerie. Les salles sont supprimées automatiquement après quelques jours.</p>
-<h2>Mesure et rapports de plantage (Firebase)</h2>
-<p>Nous utilisons Google Analytics for Firebase pour savoir comment les énigmes sont jouées (énigmes ouvertes et résolues, indices, partages) et Firebase Crashlytics pour les rapports de plantage. Ils utilisent des identifiants d'appareil et d'installation et ne contiennent rien qui t'identifie par ton nom. Firebase Remote Config nous permet d'ajuster le jeu, par exemple les énigmes du jour, sans mise à jour.</p>
+<p>Quand tu te connectes, le jeu crée un compte chez nous dans Firebase Authentication, lié à ton profil Play Games. Firebase garde un identifiant de compte ainsi que ton identifiant et ton nom Play Games ; personne d'autre que nous ne les voit.</p>
+<p>Dans le classement, les autres joueurs voient ton pseudo (celui que tu tapes, sinon ton nom Play Games, sinon un pseudo inventé par le jeu), tes points, ton résultat au défi du jour (nombre de coups et temps) et, si tu en as choisi un, le drapeau de ton pays. Ils sont gardés dans Cloud Firestore avec l'identifiant de ton compte et supprimés avec lui. Les pseudos sont filtrés ; chaque joueur peut signaler un pseudo, et le signalement (les identifiants des deux joueurs) est gardé jusqu'à ce que nous l'ayons examiné.</p>
+<h2>Amis</h2>
+<p>Chaque joueur a un code ami. Entrer le code de quelqu'un vous rend amis tous les deux ; le lien (vos deux identifiants de compte) est gardé dans Cloud Firestore. Le jeu ne lit jamais tes contacts.</p>
+<h2>Jouer à deux et duels</h2>
+<p>Dans « Jouer à deux », deux amis montent une même échelle, chacun à son tour. Dans un duel, deux joueurs — un ami, ou un adversaire au hasard qui joue dans la même langue — résolvent la même énigme, chacun quand il veut ; notre serveur compare les résultats et met à jour la cote de chacun, affichée dans le classement des duels (pseudo, cote, victoires, défaites et nuls). Pour cela, l'énigme, les mots joués, les résultats et le pseudo de chaque joueur sont gardés dans Cloud Firestore. Il n'y a pas de messagerie. Une échelle à deux est supprimée quand elle se termine ; un duel, 30 jours après sa fin.</p>
+<h2>Notifications</h2>
+<p>Si tu autorises les notifications, le jeu peut te rappeler le défi du jour (ce rappel est programmé sur ton téléphone ; rien ne nous est envoyé) et te prévenir quand c'est ton tour dans une échelle à deux ou un duel. Pour ces dernières, Firebase Cloud Messaging donne à ton téléphone un jeton, que nous gardons avec l'identifiant de ton compte pour que notre serveur (Firebase Cloud Functions) puisse envoyer la notification. Tu peux couper les notifications dans les réglages du téléphone ; le jeton est supprimé avec ton compte.</p>
+<h2>Mesure, rapports de plantage et réglages (Firebase)</h2>
+<p>Nous utilisons Google Analytics for Firebase pour savoir comment les énigmes sont jouées (énigmes ouvertes et résolues, indices, mots essayés, partages) et Firebase Crashlytics pour les rapports de plantage. Ils utilisent des identifiants d'appareil et d'installation et ne contiennent rien qui t'identifie par ton nom. Firebase Remote Config nous permet d'allumer ou d'éteindre des parties du jeu sans mise à jour (par exemple les duels dans un pays) ; il utilise un identifiant d'installation et un pays approximatif déduit de l'adresse IP.</p>
 <h2>Publicité (Google AdMob)</h2>
-<p>Le jeu affiche deux sortes de publicités : des vidéos que tu choisis de regarder, pour un indice ou pour ouvrir une autre énigme, et des publicités plein écran entre certaines énigmes. Google AdMob les fournit et utilise l'identifiant publicitaire de l'appareil et une position approximative déduite de l'adresse IP pour afficher et mesurer les publicités et prévenir la fraude. Dans l'EEE, au Royaume-Uni et en Suisse, ton consentement est demandé d'abord ; tu peux le changer à tout moment dans les réglages du jeu (Options de confidentialité et de publicité). Tu peux aussi réinitialiser ou supprimer l'identifiant publicitaire dans les réglages du téléphone.</p>
+<p>Le jeu affiche deux sortes de publicités : des vidéos que tu choisis de regarder, pour un indice ou pour ouvrir le niveau suivant, et des publicités plein écran entre certains niveaux. Google AdMob les fournit et utilise l'identifiant publicitaire de l'appareil et une position approximative déduite de l'adresse IP pour afficher et mesurer les publicités et prévenir la fraude. Dans l'EEE, au Royaume-Uni et en Suisse, ton consentement est demandé d'abord ; tu peux le changer à tout moment dans les réglages du jeu (Options de confidentialité et de publicité). Tu peux aussi réinitialiser ou supprimer l'identifiant publicitaire dans les réglages du téléphone.</p>
 <h2>Partage</h2>
-<p>« Partager le résultat » ouvre le menu de partage du téléphone ; c'est toi qui choisis où va le texte. Il montre des carrés de couleur et ton score, jamais les mots de la solution.</p>
+<p>« Partager » ouvre le menu de partage du téléphone ; c'est toi qui choisis où va le texte. Un résultat du jour montre des carrés de couleur et ton score, jamais les mots de la solution. Une invitation montre ton code ami et un lien vers le jeu.</p>
 <h2>Qui traite les données</h2>
 <p>Google (Firebase, AdMob, Play Games) traite ces données pour notre compte, selon les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>. Les données sont chiffrées en transit. Nous ne vendons aucune donnée.</p>
 <h2>Supprimer tes données</h2>
