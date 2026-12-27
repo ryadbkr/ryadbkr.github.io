@@ -8,7 +8,8 @@ Served by GitHub Pages at https://ryadbkr.github.io/
 | `/app-ads.txt` | AdMob authorised sellers (publisher `pub-9769492867230987`) | AdMob crawler — **must stay at the root** |
 | `/privacy.html` | Flags Ink privacy policy | Flags Ink Play listing — **do not move** |
 | `/flags-ink/` | Flags Ink page | studio page |
-| `/Zipstache/` | Zipstache page | studio page, Zipstache footer links |
+| `/Zipstache/`, `/Zipstache/fr/`, `/Zipstache/pt-br/` | Zipstache pages, **built by `_tools/zipstache_pages.py`** (words in `_tools/texts.py`, level counts, sitemap): change them there | studio page, Zipstache footer links |
+| `/sitemap.xml`, `/robots.txt` | For search engines; the sitemap is built with the Zipstache pages | Google Search Console |
 | `/Zipstache/privacy.html` | Zipstache privacy policy (EN/FR) | Play listing + in-app link (`SettingsScreen.PRIVACY_POLICY_URL`) — **do not move** |
 | `/Zipstache/delete.html` | Zipstache account deletion (EN/FR) | Play Console › Data safety › Delete account URL — **do not move**. Linked only from the privacy page (end), never from the home pages |
 | `/rawabit/privacy.html` | Rawabit al-Kalimat (روابط الكلمات) privacy policy (AR/EN/FR) | Play listing + in-app link (`Sheets.PRIVACY_URL`) — **do not move** |

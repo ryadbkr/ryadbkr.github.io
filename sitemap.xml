@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ryadboubaker.com/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/Zipstache/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ryadboubaker.com/Zipstache/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/"/>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/Zipstache/fr/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ryadboubaker.com/Zipstache/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/"/>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/Zipstache/pt-br/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ryadboubaker.com/Zipstache/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/"/>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/flags-ink/</loc>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/DominoChain/</loc>
+  </url>
+  <url>
+    <loc>https://ryadboubaker.com/lockstep/</loc>
+  </url>
+</urlset>

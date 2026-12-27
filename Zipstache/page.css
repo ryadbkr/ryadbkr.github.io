@@ -1,0 +1,29 @@
+/* The Zipstache presentation pages (EN, FR, PT-BR). site.css holds the shared tokens. */
+main { padding-top: 20px; }
+.lang { margin: 0 0 20px; gap: 8px; }
+.lang a { padding: 9px 16px; font-size: .95rem; }
+.lang a[aria-current] { background: var(--pistachio); border-color: var(--pistachio); color: var(--ink); }
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: end; margin: 0 0 28px; }
+.hero h1 { font-size: clamp(2rem, 6.4vw, 3rem); line-height: 1.12; margin: 0 0 12px; text-wrap: balance; }
+.hero .tag { font-size: 1.15rem; color: var(--ink-soft); margin: 0 0 18px; }
+.hero img { width: clamp(130px, 27vw, 210px); height: auto; }
+.get { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+.btn { display: inline-block; background: var(--apricot); color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; padding: 12px 22px; border-radius: 999px; box-shadow: 0 4px 0 #C97F38; text-decoration: none; }
+.btn.alt { background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 0 #D3CFC0; }
+.btn:hover { filter: brightness(1.04); }
+.free { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+.shot { display: block; width: 100%; height: auto; border-radius: 20px; margin: 0 0 8px; }
+section h2 { font-size: 1.55rem; text-wrap: balance; }
+section li { margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+th { text-align: left; color: var(--ink-soft); font-size: .95rem; padding: 0 0 8px; }
+td { padding: 11px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td span { display: block; color: var(--ink-soft); font-size: .95rem; }
+th:last-child, td:last-child { text-align: right; padding-left: 16px; }
+td:last-child { font-family: "Fredoka", sans-serif; font-weight: 600; }
+tfoot td { border-top: 2px solid var(--ink); }
+.faq h3 { margin-bottom: 2px; } .faq p { margin-top: 0; }
+.end { margin-top: 40px; } .end .get { margin-bottom: 6px; }
+footer a { display: inline-block; padding: 6px 0; }
+footer img { max-width: 200px; height: auto; margin-top: 4px; }
+@media (max-width: 520px) { .hero { grid-template-columns: 1fr; } .hero img { justify-self: center; order: -1; width: 128px; } .btn { flex: 1 1 100%; text-align: center; } }
