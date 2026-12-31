@@ -126,7 +126,7 @@ def page(lang):
 <h2>{f(t["more_h"])}</h2>
 <p>{f(t["more_p"])}</p>
 <div class="levels">{levels}</div>
-<div class="nums" id="nums" hidden></div>
+<div class="nums" id="nums" role="group" aria-label="{f(t["more_h"])}" hidden></div>
 </section>
 <section class="card what">
 <div>

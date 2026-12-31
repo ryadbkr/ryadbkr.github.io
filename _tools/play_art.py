@@ -41,4 +41,4 @@ save(Image.open(APP + "/tools/web_play/places.webp").convert("RGBA"), "places.we
 from fontTools import subset
 for f in ("fredoka_semibold", "nunito_medium", "nunito_extrabold"):
     a = f"{APP}/shared/src/androidMain/res/font/{f}.ttf"; b = f"{OUT}/fonts/{f}.woff2"
-    subset.main([a, "--flavor=woff2", "--unicodes=U+0020-007E,U+00A0-00FF,U+0152,U+0153,U+2013,U+2014,U+2018-201D,U+2026,U+202F,U+00D7,U+2022", "--layout-features=*", f"--output-file={b}"]); print(f, os.path.getsize(b) // 1024, "KB")
+    subset.main([a, "--flavor=woff2", "--unicodes=U+0020-007E,U+00A0-00FF,U+0152,U+0153,U+2010,U+2011,U+2013,U+2014,U+2018-201D,U+2026,U+202F,U+00D7,U+2022", "--layout-features=*", f"--output-file={b}"]); print(f, os.path.getsize(b) // 1024, "KB")

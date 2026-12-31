@@ -49,7 +49,11 @@ const nameOf = (x) => kind(x) === 'learn' ? say('learnTitle', { n: x }) : kind(x
 /** The next grid of a level not solved yet, after number [from] and round to the first. */
 const openOf = (k, from = 0) => { for (let i = 0; i < MORE; i++) { const x = k + ((from + i) % MORE + 1); if (!memory.done[x] && x !== k + from) return x; } return null; };
 const nextOf = (x) => openOf(x[0], +x.slice(1));
-const pastOpen = () => { for (let n = 1; n <= DAYS; n++) if (!memory.done[before(today, n)]) return before(today, n); return null; };
+/** The next past day not solved: the one before [from], back to thirty days ago, then round. */
+const pastOpen = (from = today) => {
+  const days = Array.from({ length: DAYS }, (_, n) => before(today, n + 1)), at = days.indexOf(from) + 1;
+  return [...days.slice(at), ...days.slice(0, at)].find((x) => x !== from && !memory.done[x]) || null;
+};
 let today = iso(new Date());
 
 const packs = {};
@@ -142,7 +146,7 @@ function apply(next, result, cell) {
 function release() {
   if (!walk || walk.solved || walk.path.length < 2 || cueNow()?.wrong != null) return;
   const lost = walk.lost();
-  if (lost.length) { board.refuse(null, lost); tell('lost'); refresh(); }
+  if (lost.length) { board.refuse(null, lost); tell('lost'); refused ||= say('lost'); refresh(); }
 }
 function save() {
   if (walk.path.length > 1 || helped) memory.path[id] = { p: walk.path, ms: Math.round(clock()), h: helped ? 1 : 0, s: slips }; else delete memory.path[id];
@@ -180,6 +184,7 @@ function words(cue) {
   if (k === 1 && !cue && novice() && id === today) return say('goal');
   if (cue?.wrong != null) return say('wrong');
   if (hint) return say('hint');
+  if (k === 1 && cue && id === today) return say('lead2');
   if (k === 1 && cue) return say(mouse.matches ? 'start_mouse' : 'start');
   if (id === '1') return cue ? say(walk.nextBowl < 5 ? 'go' : 'follow') : say(level.cells - k <= 4 ? 'end' : 'yours');
   if (cue) return say('follow');
@@ -200,7 +205,7 @@ function refresh() {
   off('undo', walk.path.length < 2 || walk.solved || shown); off('restart', walk.path.length < 2);
   off('hint', walk.solved || shown);
   // The solution was shown: the same place offers what comes next.
-  const on = kind(id) === 'more' ? nextOf(id) : pastOpen(); $('#solution').textContent = say(shown && on ? 'next' : 'solution'); off('solution', shown ? !on : walk.solved);
+  const on = kind(id) === 'more' ? nextOf(id) : pastOpen(id), end = shown && walk.solved && !!on; $('#solution').textContent = say(end ? 'next' : 'solution'); $('#solution').classList.toggle('go', end); off('solution', shown ? !end : walk.solved);
   clearTimeout(idleTimer);
   if (guiding() && !walk.solved && !idle) idleTimer = setTimeout(() => { idle = true; refresh(); }, id === '1' || walk.path.length === 1 ? 2500 : 6000);
   watch();
@@ -236,7 +241,7 @@ $('#restart').onclick = () => {
 };
 $('#hint').onclick = askHint;
 $('#solution').onclick = () => {
-  if (shown) { const on = kind(id) === 'more' ? nextOf(id) : pastOpen(); return on && open(on); }
+  if (shown) { const on = kind(id) === 'more' ? nextOf(id) : pastOpen(id); return walk?.solved && on && open(on); }
   if (!walk || walk.solved) return;
   if (since) { spent = clock(); since = 0; }
   helped = shown = true; hint = 0; note = null; walk = walk.backTo(walk.path[walk.right - 1]); memory.path[id] = { p: [level.bowls[0]], ms: 0, h: 1, s: 0 }; keep();
@@ -292,15 +297,16 @@ function picker() {
     const done = group ? !openOf(x) : !!memory.done[mine], here = group ? k === 'more' && id[0] === x : mine === id;
     b.toggleAttribute('data-done', done);
     if (here) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    if (b.parentNode.parentNode === past) b.setAttribute('aria-label', format(x, { weekday: 'long', day: 'numeric', month: 'long' }) + (done ? `, ${say('solved')}` : ''));
+    if (b.parentNode.id === 'nums') b.setAttribute('aria-label', nameOf(x) + (done ? `, ${say('solved')}` : ''));
+    else if (b.parentNode.parentNode === past) b.setAttribute('aria-label', format(x, { weekday: 'long', day: 'numeric', month: 'long' }) + (done ? `, ${say('solved')}` : ''));
   }
   for (const x of 'emh') { let n = 0; for (let i = 1; i <= MORE; i++) if (memory.done[x + i]) n++; $(`#n-${x}`).textContent = `${n} / ${MORE}`; $(`#n-${x}`).style.setProperty('--p', n / MORE); }
-  $('#tag').textContent = id && id !== today ? nameOf(id) : ''; $('#tag').hidden = !id || id === today;
+  $('#tag').textContent = id && id !== today ? nameOf(id) : ''; $('#tag').hidden = !id || id === today; $('.frame').classList.toggle('tagged', !!id && id !== today);
   $('#solution').hidden = !(k === 'day' && id !== today) && k !== 'more';
   const small = ['1', '2', '3'].find((x) => !memory.done[x]), begun = small && small !== '1';
   $('#first').hidden = !small || id !== today || !(novice() || begun); if (small) { $('#first').dataset.id = small; $('#first').textContent = begun ? nameOf(small) : say('first'); }
   // A level being played shows its thirty numbers.
-  const nums = $('#nums'); nums.hidden = k !== 'more';
+  const nums = $('#nums'); nums.hidden = k !== 'more'; nums.style.setProperty('--tint', { e: '#EAF6DA', m: '#FFF1CF', h: '#FFE1D7' }[id[0]] || '');
   if (k === 'more' && nums.dataset.k !== id[0]) { nums.dataset.k = id[0]; nums.replaceChildren(...Array.from({ length: MORE }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id[0] + (i + 1); b.textContent = i + 1; return b; })); picker(); }
 }
 document.addEventListener('click', (e) => {
@@ -333,7 +339,7 @@ function celebrate(ms) {
   $('#won-extra').textContent = n > 1 ? say('streak', { n }) : helped ? '' : say('nohint'); $('#won-extra').hidden = !$('#won-extra').textContent;
   // What comes next: the learning grids lead to today's, a level to its next grid, a day to the last one missed.
   const left = ['2', '3'].filter((x) => x > id && !memory.done[x]);
-  const to = k === 'learn' ? left[0] || (memory.done[today] ? openOf('e') : today) : k === 'more' ? nextOf(id) || (memory.done[today] ? pastOpen() : today) : !memory.done[today] ? today : pastOpen() || openOf('m');
+  const to = k === 'learn' ? left[0] || (memory.done[today] ? openOf('e') : today) : k === 'more' ? nextOf(id) || (memory.done[today] ? pastOpen() : today) : !memory.done[today] ? today : pastOpen(id) || openOf('m');
   const next = $('#won-next'); next.hidden = !to;
   if (to) { next.textContent = say(to === today ? 'nextToday' : to === before(today, 1) ? 'nextPast' : 'next'); next.onclick = () => { won.close(); open(to, { focus: true }); }; }
   // The app is offered after a day's grid, and at every fifth grid of a level.
@@ -353,7 +359,7 @@ $('#won-close').onclick = () => won.close();
 won.addEventListener('click', (e) => { if (e.target === won) won.close(); });
 won.addEventListener('close', () => { won.classList.remove('go'); $('#board').focus({ preventScroll: true }); });
 async function share(ms) {
-  const text = say('shareText', { d: format(id, { day: 'numeric', month: 'long' }), t: time(ms) }), link = `${url}?d=${id}`, b = $('#won-share');
+  const text = say(memory.done[id]?.h ? 'shareText' : 'shareProud', { d: format(id, { day: 'numeric', month: 'long' }), t: time(ms) }), link = `${url}?d=${id}`, b = $('#won-share');
   if (navigator.share && !mouse.matches) { try { return await navigator.share({ text, url: link }); } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(`${text} ${link}`); b.textContent = say('copied'); setTimeout(() => { b.textContent = say('share'); }, 2600); } catch { /* no clipboard here */ }
 }
