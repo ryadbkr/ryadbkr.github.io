@@ -21,6 +21,7 @@ LEVELS = [("#BFE59A;--d:#8DBB62", 3, [6, 3, 0, 1, 4, 7, 8, 5, 2]), ("#FFD98A;--d
 def mini(n, way):
     c = 46 / n; at = lambda k: f"{k % n * c + c / 2:.1f} {k // n * c + c / 2:.1f}"; line = "M" + "L".join(at(k) for k in way); w = c * .3
     return '<svg viewBox="0 0 46 46" aria-hidden="true">' + "".join(f'<rect x="{i % n * c + .8:.1f}" y="{i // n * c + .8:.1f}" width="{c - 1.6:.1f}" height="{c - 1.6:.1f}" rx="{c * .2:.1f}" fill="#fff" opacity=".8"/>' for i in range(n * n)) + f'<path d="{line}" fill="none" stroke="#A32241" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/><path d="{line}" fill="none" stroke="#CC3C5E" stroke-width="{w * .62:.1f}" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6c0-1 1.1-1.6 2-1.1l12.6 8.2c.8.6.8 1.9 0 2.5L8 21.5c-.9.5-2-.1-2-1.1z" fill="currentColor"/></svg>'
 PLANT = '<svg class="deco plant" viewBox="0 0 92 226" aria-hidden="true"><path d="M46 0v122" stroke="#CDB395" stroke-width="2.5"/><g fill="none" stroke="#7FB766" stroke-width="3" stroke-linecap="round"><path d="M32 150q-14 24-13 48M40 152q-3 30-4 62M58 150q6 20 1 36M66 148q13 20 12 52"/></g><g fill="#74AB5C"><ellipse cx="17" cy="172" rx="8" ry="5.5"/><ellipse cx="22" cy="200" rx="8" ry="5.5"/><ellipse cx="34" cy="216" rx="8" ry="5.5"/><ellipse cx="60" cy="190" rx="8" ry="5.5"/><ellipse cx="80" cy="192" rx="8" ry="5.5"/></g><g fill="#8CC26A"><ellipse cx="42" cy="186" rx="8" ry="5.5"/><ellipse cx="68" cy="174" rx="8" ry="5.5"/><ellipse cx="74" cy="208" rx="8" ry="5.5"/></g><path d="M18 122h56l-7 32H25z" fill="#E09A70"/><rect x="13" y="116" width="66" height="13" rx="4" fill="#EBB08A"/></svg>'
 PHOTO = '<svg class="deco photo" viewBox="0 0 74 82" aria-hidden="true"><rect width="74" height="82" rx="7" fill="#D3AB77"/><rect x="8" y="8" width="58" height="66" rx="3" fill="#FFFBF1"/><g fill="#F6BC86"><ellipse cx="37" cy="50" rx="13" ry="11"/><ellipse cx="22" cy="38" rx="5" ry="6.5"/><ellipse cx="32" cy="30" rx="5" ry="6.5"/><ellipse cx="43" cy="30" rx="5" ry="6.5"/><ellipse cx="53" cy="38" rx="5" ry="6.5"/></g></svg>'
 
@@ -56,7 +57,7 @@ def page(lang):
     how = "\n".join(f'<li style="--c:{BOWL[i]}">{f(x)}</li>' for i, x in enumerate(t["how"]))
     ideas = "\n".join(f'<li><svg viewBox="0 0 52 52" aria-hidden="true">{IDEA[k]}</svg><span><b>{f(a)}</b><br>{f(b[0].upper() + b[1:])}</span></li>' for k, a, b in t["ideas"])
     tips = "\n".join(f"<li><b>{f(a)}</b> {f(b)}</li>" for a, b in t["tips"])
-    apple = f' <a class="btn quiet" href="{APPLE}">{f(t["get_ios"])}</a>' if APPLE_LIVE else ""
+    ios = f'<a class="btn quiet" href="{APPLE}">{f(t["get_ios"])}</a>' if APPLE_LIVE else f'<span class="soon">{f(t["soon"])}</span>'
     faq = "\n".join(f"<div><h3>{f(q)}</h3>\n<p>{f(a)}</p></div>" for q, a in t["qa"])
     out = f'''<!doctype html>
 <!-- Built by _tools/zipstache_play.py: change the words in play_texts.py, not here. -->
@@ -108,6 +109,7 @@ def page(lang):
 <header class="top">
 <a class="mark" href="{up}{t["home"]}"><img src="{up}icon-96.png" alt="" width="30" height="30">Zipstache</a>
 <nav class="langs" aria-label="{f(t["tongue"])}">{langs}</nav>
+<a class="btn head" data-store href="{e(store("head"))}" aria-label="{f(t["install_long"])} – Google Play">{DOWN}<span class="s">{f(t["install"])}</span><span class="l">{f(t["install_long"])}</span></a>
 </header>
 <main class="stage" id="game">
 <div class="say">
@@ -121,7 +123,9 @@ def page(lang):
 <p class="word"><i aria-hidden="true"></i><span id="word" role="status">{f(t["lead"])}</span></p>
 <span class="sr" id="where" aria-live="assertive"></span>
 <div class="tools">{tool("undo", "#8CC4F2;--d:#5C93C2;--o:#D6E3E6;--p:#C6CFCD")}{tool("restart", "#AEDF78;--d:#7DAD4B;--o:#DFECC4;--p:#CBD5AE")}{tool("hint", "#C9BAEE;--d:#9684C9;--o:#E6DEEA;--p:#D1C8D4")}<div class="tool t"><i id="clock">0:00</i>{f(t["time"])}</div></div>
-<div class="more"><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button><button type="button" class="pill" id="first" data-id="1" hidden>{f(t["first"])}</button><button type="button" class="pill" id="solution" hidden>{f(words["solution"])}</button><a class="link" data-store href="{e(store("top"))}"><img src="{up}icon-96.png" alt="" width="24" height="24">{f(t["inapp"])}</a></div>
+<div class="more"><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button><button type="button" class="pill" id="solution" hidden>{f(words["solution"])}</button></div>
+<aside class="getit" aria-label="{f(t["card_h"])}"><img src="{up}icon-96.png" alt="" width="52" height="52"><p><b>{f(t["card_h"])}</b>{f(t["card_p"])}</p><div class="shops"><a class="btn" data-store href="{e(store("top"))}" aria-label="{f(t["get"])}">{DOWN}Google Play</a>{ios}</div></aside>
+<div class="more start"><button type="button" class="pill" id="first" data-id="1" hidden>{f(t["first"])}</button></div>
 <noscript><p class="word">{f(t["noscript"])}</p></noscript>
 </div>
 </main>
@@ -163,7 +167,7 @@ def page(lang):
 {tips}
 </ul>
 </section>
-<section class="card app{" both" if APPLE_LIVE else ""}">
+<section class="card app" id="app">
 <img src="{art}art/places.webp" alt="{f(t["places"])}" width="760" height="940" loading="lazy">
 <div>
 <h2>{f(t["app_h"])}</h2>
@@ -171,7 +175,7 @@ def page(lang):
 <ul>
 {"".join(f"<li>{f(x)}</li>" for x in t["app"])}
 </ul>
-<a class="btn" data-store href="{e(store("section"))}">{f(t["get"])}</a>{apple}
+<div class="shops"><a class="btn" data-store href="{e(store("section"))}">{DOWN}{f(t["get"])}</a>{ios}</div>
 <p class="free">{f(t["free"])}</p>
 <div class="qr" data-store>{qr}<p>{f(t["qr"])}</p></div>
 </div>

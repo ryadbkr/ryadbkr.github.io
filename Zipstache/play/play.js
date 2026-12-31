@@ -313,8 +313,8 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-id]'); if (!b) return;
   syncDay();
   const x = b.dataset.id, next = x === 'today' ? today : KINDS[x] ? (kind(id) !== 'more' || id[0] !== x ? openOf(x) || `${x}1` : walk?.solved || shown ? nextOf(id) || `${x}1` : id) : x;
-  if (next !== id || walk?.solved || failed) open(next);
-  if (b.closest('.below')) $('#game').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+  if (next !== id || walk?.solved || failed) open(next, b.closest('.start') ? { focus: true } : undefined);
+  if (b.closest('.below, .start')) $('#game').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
 });
 $('#all').onclick = () => { past.classList.add('all'); $('#all').hidden = true; past.querySelector('li:nth-child(7) button').focus({ preventScroll: true }); };
 
