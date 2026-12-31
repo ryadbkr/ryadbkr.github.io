@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Built by _tools/zipstache_play.py: change the words in play_texts.py, not here. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeu Zip en ligne gratuit : la grille du jour | Zipstache</title>
+<meta name="description" content="Joue à Zip dans ton navigateur, sans rien installer : relie les numéros dans l’ordre d’un seul trait et remplis toutes les cases. Une nouvelle grille chaque jour.">
+<link rel="canonical" href="https://ryadboubaker.com/Zipstache/fr/jouer/">
+<link rel="alternate" hreflang="pt-BR" href="https://ryadboubaker.com/Zipstache/pt-br/jogar/">
+<link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/jouer/">
+<link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/play/">
+<link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/play/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F8F1DE">
+<link rel="icon" type="image/png" sizes="96x96" href="../../icon-96.png">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<meta property="og:site_name" content="Zipstache">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Jeu Zip en ligne gratuit : la grille du jour | Zipstache">
+<meta property="og:description" content="Joue à Zip dans ton navigateur, sans rien installer : relie les numéros dans l’ordre d’un seul trait et remplis toutes les cases. Une nouvelle grille chaque jour.">
+<meta property="og:url" content="https://ryadboubaker.com/Zipstache/fr/jouer/">
+<meta property="og:image" content="https://ryadboubaker.com/Zipstache/play/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pistache tire son fil de laine rose le long d’un chemin numéroté sur une grille colorée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../play/fonts/fredoka_semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../play/art/faces.webp" as="image">
+<link rel="modulepreload" href="../../play/engine.js">
+<link rel="modulepreload" href="../../play/board.js">
+<link rel="stylesheet" href="../../play/play.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "WebApplication"], "@id": "https://ryadboubaker.com/Zipstache/fr/jouer/#game", "name": "Zipstache", "alternateName": "Jeu Zip en ligne : la grille du jour", "url": "https://ryadboubaker.com/Zipstache/fr/jouer/", "description": "Joue à Zip dans ton navigateur, sans rien installer : relie les numéros dans l’ordre d’un seul trait et remplis toutes les cases. Une nouvelle grille chaque jour.", "inLanguage": "fr", "image": "https://ryadboubaker.com/Zipstache/play/og-fr.jpg", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "playMode": "SinglePlayer", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isRelatedTo": {"@id": "https://ryadboubaker.com/Zipstache/#app"}, "author": {"@type": "Organization", "name": "Ink Learning Studios", "url": "https://ryadboubaker.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zipstache", "item": "https://ryadboubaker.com/Zipstache/fr/"}, {"@type": "ListItem", "position": 2, "name": "Jeu Zip en ligne : la grille du jour", "item": "https://ryadboubaker.com/Zipstache/fr/jouer/"}]}, {"@type": "FAQPage", "@id": "https://ryadboubaker.com/Zipstache/fr/jouer/#faq", "inLanguage": "fr", "mainEntity": [{"@type": "Question", "name": "Le jeu Zip est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Sur cette page, tu joues gratuitement, sans publicité et sans compte. L’application est gratuite aussi et contient des publicités."}}, {"@type": "Question", "name": "Faut-il installer quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La grille s’ouvre dans le navigateur, sur téléphone comme sur ordinateur. L’application, c’est pour les 1 700+ niveaux."}}, {"@type": "Question", "name": "Quand la grille change-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "À minuit, à l’heure de ton appareil. C’est la grille du défi du jour de l’application ; quand on vient de l’installer, on commence par une plus petite."}}, {"@type": "Question", "name": "Chaque grille a-t-elle une solution ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, et une seule. Si tu bloques, l’indice montre les trois cases suivantes, autant de fois que tu veux."}}, {"@type": "Question", "name": "Ma progression est-elle gardée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, dans ce navigateur, sur ton appareil. Rien ne nous est envoyé."}}]}]}</script>
+<script type="application/json" id="data">{"T":{"start":"Pose ton doigt sur Pistache, puis glisse jusqu’à la cible dorée.","start_mouse":"Clique sur Pistache, puis glisse jusqu’à la cible dorée.","go":"Bien ! Continue jusqu’à la gamelle suivante.","yours":"À toi ! Les gamelles dans l’ordre, sans oublier de case.","follow":"Suis le chemin doré jusqu’à la gamelle suivante.","end":"Plus que quelques cases : remplis-les toutes pour finir !","wrong":"Pas par là. Reviens et suis la cible dorée.","plain":"Relie les gamelles dans l’ordre et passe par toutes les cases.","walls":"Les traits épais sont des murs : Pistache ne les traverse pas.","rooms":"Chaque couleur est une pièce : finis-la avant d’en sortir.","tube":"Tube en carton : Pistache entre par un bout et ressort par l’autre.","left":"Encore {n} cases","left1":"Encore 1 case","bowl":"La gamelle {n} d’abord !","early":"La dernière gamelle se garde pour la fin : remplis d’abord toutes les cases.","wall":"Un mur bloque le passage.","room":"Cette pièce est fermée : Pistache l’a déjà quittée.","exit":"Dans le tube ! La seule sortie, c’est l’autre bout.","lost":"Ces cases n’ont plus d’accès. Reviens un peu en arrière.","far":"Avance de case en case : celle-ci est trop loin.","hint":"Suis les numéros dorés.","perfect":"Balade parfaite !","won":"Belle balade !","wonp":"Toutes les cases, et les gamelles dans l’ordre.","nohint":"sans indice","streak":"{n} jours de suite","next":"Grille suivante","nextToday":"Jouer celle du jour","share":"Partager","copied":"Copié ! Il n’y a plus qu’à coller.","again":"Rejouer","close":"Voir la grille","shareText":"J’ai fait le Zipstache du {d} en {t}. Tu fais mieux ?","nextIn":"Prochaine grille dans {t}","more":"1 700+ niveaux dans l’application, gratuite.","learnTitle":"Grille {n}","solution":"Voir la solution","solved":"faite","shown":"Et voilà ! Touche Recommencer pour essayer.","fail":"La grille ne s’est pas chargée. Vérifie ta connexion.","retry":"Réessayer","pos":"Ligne {r}, colonne {c}","posBowl":"gamelle {n}"},"lang":"fr","art":"../../play/","store":"https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&hl=fr&referrer=utm_source%3Dsite%26utm_medium%3Dplay_page%26utm_campaign%3Dfr","url":"https://ryadboubaker.com/Zipstache/fr/jouer/"}</script>
+<script type="module" src="../../play/play.js"></script>
+</head>
+<body>
+<div class="room">
+<svg class="deco plant" viewBox="0 0 92 226" aria-hidden="true"><path d="M46 0v122" stroke="#CDB395" stroke-width="2.5"/><g fill="none" stroke="#7FB766" stroke-width="3" stroke-linecap="round"><path d="M32 150q-14 24-13 48M40 152q-3 30-4 62M58 150q6 20 1 36M66 148q13 20 12 52"/></g><g fill="#74AB5C"><ellipse cx="17" cy="172" rx="8" ry="5.5"/><ellipse cx="22" cy="200" rx="8" ry="5.5"/><ellipse cx="34" cy="216" rx="8" ry="5.5"/><ellipse cx="60" cy="190" rx="8" ry="5.5"/><ellipse cx="80" cy="192" rx="8" ry="5.5"/></g><g fill="#8CC26A"><ellipse cx="42" cy="186" rx="8" ry="5.5"/><ellipse cx="68" cy="174" rx="8" ry="5.5"/><ellipse cx="74" cy="208" rx="8" ry="5.5"/></g><path d="M18 122h56l-7 32H25z" fill="#E09A70"/><rect x="13" y="116" width="66" height="13" rx="4" fill="#EBB08A"/></svg><svg class="deco photo" viewBox="0 0 74 82" aria-hidden="true"><rect width="74" height="82" rx="7" fill="#D3AB77"/><rect x="8" y="8" width="58" height="66" rx="3" fill="#FFFBF1"/><g fill="#F6BC86"><ellipse cx="37" cy="50" rx="13" ry="11"/><ellipse cx="22" cy="38" rx="5" ry="6.5"/><ellipse cx="32" cy="30" rx="5" ry="6.5"/><ellipse cx="43" cy="30" rx="5" ry="6.5"/><ellipse cx="53" cy="38" rx="5" ry="6.5"/></g></svg>
+<header class="top">
+<a class="mark" href="../../fr/"><img src="../../icon-96.png" alt="" width="30" height="30">Zipstache</a>
+<nav class="langs" aria-label="Language"><a href="../../play/" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../fr/jouer/" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a><a href="../../pt-br/jogar/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a></nav>
+</header>
+<main class="stage" id="game">
+<div class="say">
+<h1>Jeu Zip en ligne : la grille du jour</h1>
+<p>Mène Pistache de gamelle en gamelle d’un seul trait, sans oublier une case.</p>
+</div>
+<div class="pick" role="group" aria-label="Jeu Zip en ligne : la grille du jour"><span>Apprendre</span><button type="button" class="n" data-id="1" aria-label="Grille 1" style="--c:#3FC25E;--d:#2D8C44"><i>1</i></button><button type="button" class="n" data-id="2" aria-label="Grille 2" style="--c:#3FA0F0;--d:#2D73AD"><i>2</i></button><button type="button" class="n" data-id="3" aria-label="Grille 3" style="--c:#9B6BF5;--d:#704DB0"><i>3</i></button><button type="button" class="day" data-id="today">Aujourd’hui <small id="date"></small></button></div>
+<div class="game">
+<div class="frame"><canvas id="board" tabindex="0" role="application" aria-label="Grille du jeu" aria-describedby="word"></canvas></div>
+<p class="word"><i aria-hidden="true"></i><span id="word" role="status">Mène Pistache de gamelle en gamelle d’un seul trait, sans oublier une case.</span></p>
+<span class="sr" id="where" aria-live="polite"></span>
+<div class="tools"><button type="button" class="tool" id="undo" style="--c:#8EC7E8;--d:#5E9BBE"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/></svg></i>Annuler</button><button type="button" class="tool" id="restart" style="--c:#8CC26A;--d:#5F9343"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.6"/><path d="M20.5 4.5V11H14"/></svg></i>Recommencer</button><button type="button" class="tool" id="hint" style="--c:#F5C451;--d:#CB9A2E"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.3h4"/><path d="M8.6 15c-1.8-1.2-2.9-3-2.9-5.2a6.3 6.3 0 0 1 12.6 0c0 2.2-1.1 4-2.9 5.2Z"/></svg></i>Indice</button><div class="tool t"><i id="clock">0:00</i>Temps</div></div>
+<div class="more"><button type="button" class="btn quiet" id="solution" hidden>Voir la solution</button><button type="button" class="btn" id="retry" hidden>Réessayer</button></div>
+<noscript><p class="word">Le jeu a besoin de JavaScript, qui est désactivé dans ton navigateur.</p></noscript>
+</div>
+</main>
+</div>
+<section class="lineup">
+<h2>Tu as raté un jour ?</h2>
+<p>Les grilles des six derniers jours sont toujours là.</p>
+<ul class="past" id="past"></ul>
+</section>
+<div class="paper">
+<section>
+<h2>Comment jouer à Zip</h2>
+<ol class="how">
+<li style="--c:#3FC25E;--d:#2D8C44">Pars de Pistache, la gamelle 1.</li>
+<li style="--c:#3FA0F0;--d:#2D73AD">Glisse le doigt, ou la souris, jusqu’à la gamelle 2, puis la 3, et ainsi de suite.</li>
+<li style="--c:#9B6BF5;--d:#704DB0">Passe par toutes les cases de la grille, une seule fois chacune.</li>
+<li style="--c:#FDBE3E;--d:#B6892D">Termine sur la dernière gamelle, la dorée.</li>
+</ol>
+<p>Une erreur ? Reviens par le même chemin, ou touche une case déjà passée. Sur ordinateur, les flèches du clavier marchent aussi.</p>
+</section>
+<section>
+<h2>Ce qu’on trouve dans les grilles du jour</h2>
+<ul class="ideas">
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="23" height="23" rx="5" fill="#EADFC9"/><rect x="27" y="2" width="23" height="23" rx="5" fill="#EADFC9"/><rect x="2" y="27" width="23" height="23" rx="5" fill="#EADFC9"/><rect x="27" y="27" width="23" height="23" rx="5" fill="#EADFC9"/><path d="M26 5v18" stroke="#5A4636" stroke-width="6" stroke-linecap="round"/></svg><span><b>Les murs</b><br>Les traits épais : Pistache ne les traverse pas.</span></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="23" height="23" rx="5" fill="#FF9A7E"/><rect x="27" y="2" width="23" height="23" rx="5" fill="#7CC4F5"/><rect x="2" y="27" width="23" height="23" rx="5" fill="#FF9A7E"/><rect x="27" y="27" width="23" height="23" rx="5" fill="#7CC4F5"/></svg><span><b>Les pièces</b><br>Les cases d’une même couleur. Quand Pistache quitte une pièce, la porte se ferme : termine tout avant de sortir.</span></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="21" fill="#8A6238"/><circle cx="26" cy="26" r="21" fill="#C89C6D"/><circle cx="26" cy="26" r="17.5" fill="none" stroke="#2FC0B4" stroke-width="4.5"/><circle cx="26" cy="26" r="13" fill="#4A3222"/></svg><span><b>Le tube</b><br>Pistache entre par un bout et ressort par l’autre.</span></li>
+</ul>
+</section>
+<section>
+<h2>Trois astuces pour résoudre une grille</h2>
+<ul class="tips">
+<li><b>Regarde les coins d’abord.</b> Un coin n’a qu’une entrée et une sortie : le chemin y passe forcément.</li>
+<li><b>N’abandonne pas une case seule.</b> Une case qui n’a plus qu’une voisine libre devient un cul-de-sac.</li>
+<li><b>Réfléchis à l’envers.</b> Avant la dernière gamelle, tout doit être rempli. Regarde par où tu pourras y arriver à la fin.</li>
+</ul>
+</section>
+<section class="app">
+<img src="../../board.webp" alt="Pistache tire son fil de laine rose le long d’un chemin numéroté sur une grille colorée" width="1200" height="628" loading="lazy">
+<div>
+<h2>Ça t’a plu ? Le jeu entier est sur ton téléphone</h2>
+<p>Dans l’application, Pistache a une maison, une ferme, des villes et une station de ski à parcourir.</p>
+<ul>
+<li>1 700+ niveaux, de plus en plus malins</li><li>Un nouveau défi chaque jour, et des courses en direct entre amis</li><li>Les niveaux marchent sans connexion</li>
+</ul>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&amp;hl=fr&amp;referrer=utm_source%3Dsite%26utm_medium%3Dplay_page%26utm_campaign%3Dfr">Télécharger sur Google Play</a>
+<p class="free">Gratuit, avec des publicités.</p>
+</div>
+</section>
+<section class="faq" id="faq">
+<h2>Questions</h2>
+<h3>Le jeu Zip est-il gratuit ?</h3>
+<p>Oui. Sur cette page, tu joues gratuitement, sans publicité et sans compte. L’application est gratuite aussi et contient des publicités.</p>
+<h3>Faut-il installer quelque chose ?</h3>
+<p>Non. La grille s’ouvre dans le navigateur, sur téléphone comme sur ordinateur. L’application, c’est pour les 1 700+ niveaux.</p>
+<h3>Quand la grille change-t-elle ?</h3>
+<p>À minuit, à l’heure de ton appareil. C’est la grille du défi du jour de l’application ; quand on vient de l’installer, on commence par une plus petite.</p>
+<h3>Chaque grille a-t-elle une solution ?</h3>
+<p>Oui, et une seule. Si tu bloques, l’indice montre les trois cases suivantes, autant de fois que tu veux.</p>
+<h3>Ma progression est-elle gardée ?</h3>
+<p>Oui, dans ce navigateur, sur ton appareil. Rien ne nous est envoyé.</p>
+</section>
+<footer><a href="../../fr/">À propos de Zipstache</a><a href="../../privacy.html">Confidentialité et contact</a><span>© 2026 Ink Learning Studios</span></footer>
+</div>
+<dialog id="won" aria-labelledby="won-title">
+<div class="night">
+<div id="confetti" aria-hidden="true"></div>
+<button type="button" id="won-close" aria-label="Voir la grille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="jump" aria-hidden="true"><i></i></div>
+<h2 id="won-title" tabindex="-1" autofocus></h2>
+<p id="won-line"></p>
+<div class="acts">
+<button type="button" class="btn" id="won-next"></button>
+<div id="won-app"><p class="app-line">1 700+ niveaux dans l’application, gratuite.</p><br><a class="btn" href="https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache&amp;hl=fr&amp;referrer=utm_source%3Dsite%26utm_medium%3Dplay_page%26utm_campaign%3Dfr">Télécharger sur Google Play</a></div>
+<button type="button" class="btn quiet" id="won-share">Partager</button>
+</div>
+<p id="won-wait"></p>
+</div>
+</dialog>
+</body>
+</html>

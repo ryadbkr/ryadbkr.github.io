@@ -7,9 +7,10 @@ The privacy and delete pages are not built here (Google holds their URLs): edit 
 """
 import html, json, os
 from texts import L
+from play_texts import P
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ryadboubaker.com"
-UPDATED = "2026-12-27"
+UPDATED = "2026-12-31"
 PLAY = "https://play.google.com/store/apps/details?id=com.inktalelearning.zipstache"
 APPLE = "https://apps.apple.com/app/id6846068224"
 # house, farm, cities, neighbourhood, sports park, airport, ski resort
@@ -98,6 +99,7 @@ def page(lang):
     <p class="tag">{e(t["tag"])}</p>
     {buttons}
     <p class="free">{e(t["free"])}</p>
+    <p class="try"><a class="btn alt" href="{up}{P[lang]["path"]}">{e(P[lang]["try"])}</a></p>
   </div>
   <img src="{up}pistache.webp" alt="{e(t["alt_hero"])}" width="463" height="720">
 </header>
@@ -173,12 +175,16 @@ def sitemap():
     alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/Zipstache/"/>\n'
     urls = [f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{UPDATED}</lastmod>\n  </url>\n"]
     urls += [f'  <url>\n    <loc>{SITE}/Zipstache/{x["path"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n{alts}  </url>\n' for x in L.values()]
+    play = "".join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{SITE}/Zipstache/{x["path"]}"/>\n' for k, x in P.items())
+    play += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/Zipstache/play/"/>\n'
+    urls += [f'  <url>\n    <loc>{SITE}/Zipstache/{x["path"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n{play}  </url>\n' for x in P.values()]
     urls += [f"  <url>\n    <loc>{SITE}/{p}</loc>\n  </url>\n" for p in ("flags-ink/", "DominoChain/", "lockstep/")]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(urls) + "</urlset>\n")
 
 
-for k in L:
-    page(k)
-sitemap()
-print("levels", TOTAL)
+if __name__ == "__main__":
+    for k in L:
+        page(k)
+    sitemap()
+    print("levels", TOTAL)

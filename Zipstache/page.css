@@ -10,6 +10,7 @@ main { padding-top: 20px; }
 .get { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
 .btn { display: inline-block; background: var(--apricot); color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; padding: 12px 22px; border-radius: 999px; box-shadow: 0 4px 0 #C97F38; text-decoration: none; }
 .btn.alt { background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 0 #D3CFC0; }
+.try { margin: 14px 0 0; display: flex; }
 .btn:hover { filter: brightness(1.04); }
 .free { color: var(--ink-soft); font-size: .95rem; margin: 0; }
 .shot { display: block; width: 100%; height: auto; border-radius: 20px; margin: 0 0 8px; }
