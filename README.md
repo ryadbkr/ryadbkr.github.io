@@ -9,6 +9,7 @@ Served by GitHub Pages at https://ryadbkr.github.io/
 | `/privacy.html` | Flags Ink privacy policy | Flags Ink Play listing — **do not move** |
 | `/flags-ink/` | Flags Ink page | studio page |
 | `/Zipstache/`, `/Zipstache/fr/`, `/Zipstache/pt-br/` | Zipstache pages, **built by `_tools/zipstache_pages.py`** (words in `_tools/texts.py`, level counts, sitemap): change them there | studio page, Zipstache footer links |
+| `/Zipstache/play/`, `/Zipstache/fr/jouer/`, `/Zipstache/pt-br/jogar/` | The game in the browser: today's walk, thirty past days, ninety more grids. **Built by `_tools/zipstache_play.py`** (words in `_tools/play_texts.py`, pictures `play_art.py` and `play_og.py`). The grids come from the app's engine (`tools/web_play/dump.sh` in the app's repo) and **run out on 31 Jan 2028**; ids in `more.json` are in players' browsers: never cut them again, add after. Test: `node _tools/play_test.mjs [parity.json]` | search engines, shared links |
 | `/sitemap.xml`, `/robots.txt` | For search engines; the sitemap is built with the Zipstache pages | Google Search Console |
 | `/Zipstache/privacy.html` | Zipstache privacy policy (EN/FR) | Play listing + in-app link (`SettingsScreen.PRIVACY_POLICY_URL`) — **do not move** |
 | `/Zipstache/delete.html` | Zipstache account deletion (EN/FR) | Play Console › Data safety › Delete account URL — **do not move**. Linked only from the privacy page (end), never from the home pages |
