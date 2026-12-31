@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
 """The playable page, EN / FR / PT-BR: python3 _tools/zipstache_play.py   (words: play_texts.py; the grids: Zipstache/play/daily,
 cut by the app's engine with tools/web_play/dump.sh in the app's repo; then node _tools/play_test.mjs)."""
-import html, json, os
+import html, io, json, os
+import segno
 from play_texts import P
 from zipstache_pages import APPLE, FLOOR, PLAY, ROOT, SITE, num
 APPLE_LIVE = False      # the App Store button: only once the page answers there
 e = lambda s: html.escape(s, quote=True)
 BOWL = ["#3FC25E;--d:#2D8C44", "#3FA0F0;--d:#2D73AD", "#9B6BF5;--d:#704DB0", "#FDBE3E;--d:#B6892D"]
-ICON = {
-    "undo": '<path d="M9 5 4 10l5 5"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/>',
-    "restart": '<path d="M20 11a8 8 0 1 0-2.3 6.6"/><path d="M20.5 4.5V11H14"/>',
-    "hint": '<path d="M9 18h6M10 21.3h4"/><path d="M8.6 15c-1.8-1.2-2.9-3-2.9-5.2a6.3 6.3 0 0 1 12.6 0c0 2.2-1.1 4-2.9 5.2Z"/>',
-}
 svg = lambda p: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 tile = lambda x, y, c: f'<rect x="{x}" y="{y}" width="23" height="23" rx="5" fill="{c}"/>'
 IDEA = {
@@ -19,6 +15,12 @@ IDEA = {
     "rooms": tile(2, 2, "#FF9A7E") + tile(27, 2, "#7CC4F5") + tile(2, 27, "#FF9A7E") + tile(27, 27, "#7CC4F5"),
     "tube": '<circle cx="26" cy="28" r="21" fill="#8A6238"/><circle cx="26" cy="26" r="21" fill="#C89C6D"/><circle cx="26" cy="26" r="17.5" fill="none" stroke="#2FC0B4" stroke-width="4.5"/><circle cx="26" cy="26" r="13" fill="#4A3222"/>',
 }
+KINDS = [("e", "easy"), ("m", "medium"), ("h", "hard")]
+# The three levels: a small board each, its thread longer and less straight.
+LEVELS = [("#BFE59A;--d:#8DBB62", 3, [6, 3, 0, 1, 4, 7, 8, 5, 2]), ("#FFD98A;--d:#D3A546", 4, [0, 4, 5, 1, 2, 3, 7, 6, 10, 11, 15, 14, 13, 9, 8, 12]), ("#FFB59E;--d:#D9806A", 5, [10, 5, 0, 1, 6, 7, 2, 3, 4, 9, 8, 13, 14, 19, 24, 23, 18, 17, 12, 11, 16, 15, 20, 21, 22])]
+def mini(n, way):
+    c = 46 / n; at = lambda k: f"{k % n * c + c / 2:.1f} {k // n * c + c / 2:.1f}"; line = "M" + "L".join(at(k) for k in way); w = c * .3
+    return '<svg viewBox="0 0 46 46" aria-hidden="true">' + "".join(f'<rect x="{i % n * c + .8:.1f}" y="{i // n * c + .8:.1f}" width="{c - 1.6:.1f}" height="{c - 1.6:.1f}" rx="{c * .2:.1f}" fill="#fff" opacity=".8"/>' for i in range(n * n)) + f'<path d="{line}" fill="none" stroke="#A32241" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/><path d="{line}" fill="none" stroke="#CC3C5E" stroke-width="{w * .62:.1f}" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PLANT = '<svg class="deco plant" viewBox="0 0 92 226" aria-hidden="true"><path d="M46 0v122" stroke="#CDB395" stroke-width="2.5"/><g fill="none" stroke="#7FB766" stroke-width="3" stroke-linecap="round"><path d="M32 150q-14 24-13 48M40 152q-3 30-4 62M58 150q6 20 1 36M66 148q13 20 12 52"/></g><g fill="#74AB5C"><ellipse cx="17" cy="172" rx="8" ry="5.5"/><ellipse cx="22" cy="200" rx="8" ry="5.5"/><ellipse cx="34" cy="216" rx="8" ry="5.5"/><ellipse cx="60" cy="190" rx="8" ry="5.5"/><ellipse cx="80" cy="192" rx="8" ry="5.5"/></g><g fill="#8CC26A"><ellipse cx="42" cy="186" rx="8" ry="5.5"/><ellipse cx="68" cy="174" rx="8" ry="5.5"/><ellipse cx="74" cy="208" rx="8" ry="5.5"/></g><path d="M18 122h56l-7 32H25z" fill="#E09A70"/><rect x="13" y="116" width="66" height="13" rx="4" fill="#EBB08A"/></svg>'
 PHOTO = '<svg class="deco photo" viewBox="0 0 74 82" aria-hidden="true"><rect width="74" height="82" rx="7" fill="#D3AB77"/><rect x="8" y="8" width="58" height="66" rx="3" fill="#FFFBF1"/><g fill="#F6BC86"><ellipse cx="37" cy="50" rx="13" ry="11"/><ellipse cx="22" cy="38" rx="5" ry="6.5"/><ellipse cx="32" cy="30" rx="5" ry="6.5"/><ellipse cx="43" cy="30" rx="5" ry="6.5"/><ellipse cx="53" cy="38" rx="5" ry="6.5"/></g></svg>'
 
@@ -28,27 +30,31 @@ def page(lang):
     f = lambda s: e(s.replace("{floor}", floor))
     up = "../" * t["path"].count("/")                      # to /Zipstache/
     art = f"{up}play/"; url = f"{SITE}/Zipstache/{t['path']}"
-    store = f"{PLAY}&hl={t['hl']}&referrer=utm_source%3Dsite%26utm_medium%3Dplay_page%26utm_campaign%3D{lang}"
+    # One campaign a button: Play Console says which one brings players.
+    store = lambda where: f"{PLAY}&hl={t['hl']}&referrer=utm_source%3Dsite%26utm_medium%3Dplay_page%26utm_campaign%3D{lang}_{where}"
+    code = io.BytesIO(); segno.make(store("qr"), error="l").save(code, kind="svg", xmldecl=False, svgns=True, omitsize=True, border=0, dark="#5A3A28", svgclass=None, lineclass=None); qr = code.getvalue().decode().strip()
     words = {k: v.replace("{floor}", floor) for k, v in t["T"].items()}
-    data = json.dumps({"T": words, "lang": lang, "art": art, "store": store, "url": url}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"T": words, "lang": lang, "art": art, "store": True, "url": url}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     crumbs = [("Zipstache", f"{SITE}/Zipstache/{t['home']}"), (t["h1"], url)]
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": ["VideoGame", "WebApplication"], "@id": url + "#game", "name": "Zipstache", "alternateName": t["h1"], "url": url, "description": t["desc"], "inLanguage": lang,
+        {"@type": ["VideoGame", "WebApplication"], "@id": url + "#game", "name": "Zipstache", "url": url, "description": t["desc"], "inLanguage": lang,
          "image": f"{SITE}/Zipstache/play/og-{lang}.jpg", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
-         "playMode": "SinglePlayer", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isRelatedTo": {"@id": f"{SITE}/Zipstache/#app"},
+         "playMode": "SinglePlayer", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
          "author": {"@type": "Organization", "name": "Ink Learning Studios", "url": f"{SITE}/"}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
         {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q.replace("{floor}", floor), "acceptedAnswer": {"@type": "Answer", "text": a.replace("{floor}", floor)}} for q, a in t["qa"]]}]}
     alts = "\n".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}/Zipstache/{x["path"]}">' for k, x in P.items())
     cur = lambda k: ' aria-current="page"' if k == lang else ""
+    alts += f'\n<link rel="alternate" hreflang="pt" href="{SITE}/Zipstache/{P["pt-BR"]["path"]}">'
     langs = "".join(f'<a href="{up}{x["path"]}" hreflang="{k}" lang="{k}" aria-label="{x["label"]}"{cur(k)}>{x["short"]}</a>' for k, x in sorted(P.items()))
-    learn = "".join(f'<button type="button" class="n" data-id="{i + 1}" aria-label="{e(words["learnTitle"].replace("{n}", str(i + 1)))}" style="--c:{BOWL[i]}"><i>{i + 1}</i></button>' for i in range(3))
-    tool = lambda k, c: f'<button type="button" class="tool" id="{k}" style="--c:{c}"><i>{svg(ICON[k])}</i>{f(t[k])}</button>'
+    tool = lambda k, c: f'<button type="button" class="tool" id="{k}" style="--c:{c}"><i><img src="{art}art/{k}.webp" alt="" width="42" height="42"></i>{f(t[k])}</button>'
+    tabs = f'<button type="button" data-id="today">{f(t["today"])} <small id="date"></small></button>' + "".join(f'<button type="button" data-id="{k}">{f(words[w])}</button>' for k, w in KINDS)
+    levels = "".join(f'<button type="button" data-id="{k}" style="--c:{c}">{mini(n, line)}{f(words[w])}<small id="n-{k}"></small></button>' for (k, w), (c, n, line) in zip(KINDS, LEVELS))
     how = "\n".join(f'<li style="--c:{BOWL[i]}">{f(x)}</li>' for i, x in enumerate(t["how"]))
     ideas = "\n".join(f'<li><svg viewBox="0 0 52 52" aria-hidden="true">{IDEA[k]}</svg><span><b>{f(a)}</b><br>{f(b[0].upper() + b[1:])}</span></li>' for k, a, b in t["ideas"])
-    tips = "\n".join(f"<li><b>{f(a)}</b> {f(b)}</li>" for a, b in t["tips"])
+    tips = "\n".join(f"<li><b>{f(a)}</b>{f(b)}</li>" for a, b in t["tips"])
     apple = f' <a class="btn quiet" href="{APPLE}">{f(t["get_ios"])}</a>' if APPLE_LIVE else ""
-    faq = "\n".join(f"<h3>{f(q)}</h3>\n<p>{f(a)}</p>" for q, a in t["qa"])
+    faq = "\n".join(f"<div><h3>{f(q)}</h3>\n<p>{f(a)}</p></div>" for q, a in t["qa"])
     out = f'''<!doctype html>
 <!-- Built by _tools/zipstache_play.py: change the words in play_texts.py, not here. -->
 <html lang="{lang}">
@@ -64,6 +70,7 @@ def page(lang):
 <meta name="theme-color" content="#F8F1DE">
 <link rel="icon" type="image/png" sizes="96x96" href="{up}icon-96.png">
 <link rel="apple-touch-icon" href="{up}icon-180.png">
+<link rel="manifest" href="{art}{lang}.webmanifest">
 <meta property="og:site_name" content="Zipstache">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t["og"]}">
@@ -96,52 +103,65 @@ def page(lang):
 <h1>{f(t["h1"])}</h1>
 <p>{f(t["lead"])}</p>
 </div>
-<div class="pick" role="group" aria-label="{f(t["h1"])}"><span>{f(t["learn"])}</span>{learn}<button type="button" class="day" data-id="today">{f(t["today"])} <small id="date"></small></button></div>
+<div class="pick" role="group" aria-label="{f(t["more_h"])}">{tabs}</div>
 <div class="game">
-<div class="frame"><canvas id="board" tabindex="0" role="application" aria-label="{f(t["board"])}" aria-describedby="word"></canvas></div>
+<div class="frame"><span class="tag" id="tag" hidden></span><canvas id="board" tabindex="0" role="application" aria-label="{f(t["board"])}" aria-describedby="desc"></canvas></div>
+<p class="sr" id="desc"></p>
 <p class="word"><i aria-hidden="true"></i><span id="word" role="status">{f(t["lead"])}</span></p>
-<span class="sr" id="where" aria-live="polite"></span>
-<div class="tools">{tool("undo", "#8EC7E8;--d:#5E9BBE")}{tool("restart", "#8CC26A;--d:#5F9343")}{tool("hint", "#F5C451;--d:#CB9A2E")}<div class="tool t"><i id="clock">0:00</i>{f(t["time"])}</div></div>
-<div class="more"><button type="button" class="btn quiet" id="solution" hidden>{f(words["solution"])}</button><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button></div>
+<span class="sr" id="where" aria-live="assertive"></span>
+<div class="tools">{tool("undo", "#8CC4F2;--d:#5C93C2")}{tool("restart", "#AEDF78;--d:#7DAD4B")}{tool("hint", "#C9BAEE;--d:#9684C9")}<div class="tool t"><i id="clock">0:00</i>{f(t["time"])}</div></div>
+<div class="more"><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button><button type="button" class="link" id="first" data-id="1" hidden>{f(t["first"])}</button><button type="button" class="link" id="solution" hidden>{f(words["solution"])}</button><a class="link" data-store href="{e(store("top"))}"><img src="{up}icon-96.png" alt="" width="24" height="24">{f(t["inapp"])}</a></div>
 <noscript><p class="word">{f(t["noscript"])}</p></noscript>
 </div>
 </main>
 </div>
-<section class="lineup">
+<div class="below">
+<section>
 <h2>{f(t["past_h"])}</h2>
 <p>{f(t["past_p"])}</p>
 <ul class="past" id="past"></ul>
+<button type="button" class="link" id="all">{f(t["past_all"])}</button>
 </section>
-<div class="paper">
 <section>
+<h2>{f(t["more_h"])}</h2>
+<p>{f(t["more_p"])}</p>
+<div class="levels">{levels}</div>
+</section>
+<section class="card what">
+<div>
+<h2>{f(t["what_h"])}</h2>
+<p>{f(t["what"])}</p>
 <h2>{f(t["how_h"])}</h2>
 <ol class="how">
 {how}
 </ol>
 <p>{f(t["how_p"])}</p>
+</div>
+<figure><img src="{art}art/example.webp" alt="{f(t["shot"])}" width="680" height="702" loading="lazy"><figcaption>{f(t["what_cap"])}</figcaption></figure>
 </section>
-<section>
+<section class="card">
 <h2>{f(t["ideas_h"])}</h2>
 <ul class="ideas">
 {ideas}
 </ul>
 </section>
-<section>
+<section class="card">
 <h2>{f(t["tips_h"])}</h2>
 <ul class="tips">
 {tips}
 </ul>
 </section>
-<section class="app">
-<img src="{up}board.webp" alt="{f(t["shot"])}" width="1200" height="628" loading="lazy">
+<section class="card app">
+<img src="{art}art/places.webp" alt="{f(t["app_p"])}" width="690" height="900" loading="lazy">
 <div>
 <h2>{f(t["app_h"])}</h2>
 <p>{f(t["app_p"])}</p>
 <ul>
 {"".join(f"<li>{f(x)}</li>" for x in t["app"])}
 </ul>
-<a class="btn" href="{e(store)}">{f(t["get"])}</a>{apple}
+<a class="btn" data-store href="{e(store("section"))}">{f(t["get"])}</a>{apple}
 <p class="free">{f(t["free"])}</p>
+<div class="qr" data-store>{qr}<p>{f(t["qr"])}</p></div>
 </div>
 </section>
 <section class="faq" id="faq">
@@ -151,23 +171,29 @@ def page(lang):
 <footer><a href="{up}{t["home"]}">{f(t["about"])}</a><a href="{up}privacy.html">{f(t["privacy"])}</a><span>© 2026 Ink Learning Studios</span></footer>
 </div>
 <dialog id="won" aria-labelledby="won-title">
-<div class="night">
 <div id="confetti" aria-hidden="true"></div>
 <button type="button" id="won-close" aria-label="{f(words["close"])}">{svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button>
-<div class="jump" aria-hidden="true"><i></i></div>
+<div class="night">
+<div class="scene" aria-hidden="true"><div class="rays"></div><div class="floor"></div><div class="ring"></div><div class="pist"><i></i></div><canvas id="won-photo"></canvas></div>
+<div class="told">
 <h2 id="won-title" tabindex="-1" autofocus></h2>
-<p id="won-line"></p>
+<div class="chips"><span id="won-time"></span><span id="won-extra"></span></div>
 <div class="acts">
+<div id="won-app"><p class="app-line">{f(words["more"])}</p><a class="btn" href="{e(store("win"))}">{f(t["get"])}</a></div>
 <button type="button" class="btn" id="won-next"></button>
-<div id="won-app"><p class="app-line">{f(words["more"])}</p><br><a class="btn" href="{e(store)}">{f(t["get"])}</a></div>
 <button type="button" class="btn quiet" id="won-share">{f(words["share"])}</button>
 </div>
 <p id="won-wait"></p>
+</div>
 </div>
 </dialog>
 </body>
 </html>
 '''
+    # A shortcut on the phone's home screen opens today's grid.
+    sheet = {"name": t["h1"], "short_name": "Zipstache", "lang": lang, "start_url": f"/Zipstache/{t['path']}", "scope": "/Zipstache/", "display": "standalone", "background_color": "#F8F1DE", "theme_color": "#F8F1DE",
+             "icons": [{"src": f"art/icon-{k}.png", "sizes": f"{k}x{k}", "type": "image/png"} for k in (192, 512)]}
+    json.dump(sheet, open(os.path.join(ROOT, "Zipstache/play", f"{lang}.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     p = os.path.join(ROOT, "Zipstache", t["path"], "index.html"); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(out); print(t["path"], len(out) // 1024, "KB")
 

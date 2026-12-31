@@ -1,0 +1,22 @@
+{
+ "name": "Zip game online: today’s puzzle",
+ "short_name": "Zipstache",
+ "lang": "en",
+ "start_url": "/Zipstache/play/",
+ "scope": "/Zipstache/",
+ "display": "standalone",
+ "background_color": "#F8F1DE",
+ "theme_color": "#F8F1DE",
+ "icons": [
+  {
+   "src": "art/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "art/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

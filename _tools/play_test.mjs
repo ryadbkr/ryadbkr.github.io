@@ -18,9 +18,10 @@ for (const f of fs.readdirSync(path.join(dir, 'daily')).sort()) {
     if (!w.solved) fail(`${d}: the solution does not win`);
   }
 }
-for (const [k, x] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, 'learn.json'), 'utf8')))) {
+for (const f of ['learn', 'more']) for (const [k, x] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, f + '.json'), 'utf8')))) {
   let w = Walk.start(new Level(k, x)); for (const c of x.s.slice(1)) w = w.move(c)[0]; if (!w.solved) fail(k);
 }
+if (Date.parse(prev) - Date.now() < 60 * 864e5) fail(`the days run out on ${prev}: cut more with tools/web_play/dump.sh in the app's repo`);
 let answers = 0;
 if (process.argv[2]) {
   for (const { l, steps } of JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))) {

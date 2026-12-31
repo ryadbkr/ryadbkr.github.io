@@ -18,6 +18,11 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const pop = (t) => { if (t >= 1) return 1; const s = 1.7, x = t - 1; return 1 + (s + 1) * x * x * x + s * x * x; };
 const ombre = (t) => { const x = clamp(t) * (OMBRE.length - 1), i = Math.min(Math.floor(x), OMBRE.length - 2); return mix(mix(OMBRE[i], OMBRE[i + 1], x - i), '#ffffff', 0.12); };
 
+// Older browsers (Safari before 16, Chrome before 99) know no rounded rectangle.
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+  this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
+};
+
 function image(src) { const i = new Image(); i.decoding = 'async'; i.src = src; return i; }
 const ready = (i) => i.complete && i.naturalWidth > 0;
 
@@ -61,12 +66,16 @@ export class Board {
   open(walk) {
     this.walk = walk; this.grown = walk.path.length - 1; this.cue = null; this.paw = null; this.alert = null; this.winAt = 0; this.locked = false;
     this.openedAt = performance.now();
-    this.canvas.parentElement.style.setProperty('--round', `${((0.2 + PAD) / (walk.level.n + 2 * PAD)) * 100}%`);
+    this.canvas.parentElement.style.setProperty('--round', `min(34px, ${((0.2 + PAD) / (walk.level.n + 2 * PAD)) * 100}%)`);
     this.fit();
   }
-  show(walk) { this.walk = walk; this.wake(); }
-  mark(cue, paw) { const same = JSON.stringify(paw) === JSON.stringify(this.paw); this.cue = cue; this.paw = paw; if (!same) this.pawAt = performance.now(); this.wake(); }
-  refuse(cell, lost = []) { this.alert = { cell, lost, at: performance.now(), ms: lost.length ? 1500 : 620 }; this.mood(4, 900); this.wake(); }
+  /** No grid came: the card stays, empty. */
+  clear() { this.walk = null; this.g.setTransform(1, 0, 0, 1, 0, 0); this.g.clearRect(0, 0, this.canvas.width, this.canvas.height); }
+  show(walk) { if (this.alert?.lost.length) this.alert = null; this.walk = walk; this.wake(); }
+  /** The finished board, small, for the win. */
+  photo(to) { const s = to.width = to.height = 300; const g = to.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(this.canvas, 0, 0, s, s); }
+  mark(cue, paw) { const same = JSON.stringify(paw) === JSON.stringify(this.paw); this.cue = cue; this.paw = paw; if (!paw) this.pawLine = null; if (!same) this.pawAt = performance.now(); this.wake(); }
+  refuse(cell, lost = []) { this.alert = { cell, lost, at: performance.now(), ms: 620 }; this.mood(4, 900); this.wake(); }
   mood(face, ms) { this.face = face; this.moodUntil = performance.now() + ms; this.wake(); }
   /** A light runs along the wool to the last bowl. */
   win() { this.locked = true; this.winAt = performance.now(); this.mood(5, 1e9); return this.still.matches ? 300 : 1150; }
@@ -82,6 +91,7 @@ export class Board {
     this.wake();
   }
   at(e, magnet) {
+    if (!this.walk) return null;
     const b = this.canvas.getBoundingClientRect(), n = this.walk.level.n;
     const x = e.clientX - b.left - this.o, y = e.clientY - b.top - this.o;
     const c = Math.floor(x / this.cs), r = Math.floor(y / this.cs);
@@ -95,13 +105,15 @@ export class Board {
   tick(t) {
     this.raf = 0;
     if (!this.visible || document.hidden) return;
+    if (!this.walk) return;
     const dt = Math.min(50, t - (this.last || t)); this.last = t;
     const goal = this.walk.path.length - 1, still = this.still.matches;
     // The head's glide: quick, and quicker when the finger is ahead.
     this.grown = still || Math.abs(goal - this.grown) < 0.01 ? goal : this.grown + (goal - this.grown) * (1 - Math.exp(-dt / 55));
     this.draw(t, still);
     // Something always breathes while a walk is on (the next bowl, his eyes); asked not to, the board is a picture.
-    if (!still || this.alert) { if (this.grown === goal && !this.alert && !this.winAt && !this.paw && t - this.openedAt > 900) setTimeout(() => this.wake(), 33); else this.wake(); }
+    if (this.winAt && t - this.winAt > 1300 && this.grown === goal) return;
+    if (!still || this.alert && !this.alert.lost.length) { if (this.grown === goal && !this.alert && !this.winAt && !this.paw && t - this.openedAt > 900) setTimeout(() => this.wake(), 33); else this.wake(); }
   }
 
   draw(t, still) {
@@ -151,12 +163,13 @@ export class Board {
     }
 
     let shake = 0, at = 1;
-    if (this.alert) { at = (t - this.alert.at) / this.alert.ms; if (at >= 1) { this.alert = null; at = 1; } else if (!still) shake = Math.sin(at * Math.PI * 8) * (1 - at) * cs * 0.09; }
+    if (this.alert) { at = (t - this.alert.at) / this.alert.ms; if (at >= 1) { at = 1; if (!this.alert.lost.length) this.alert = null; } else if (!still) shake = Math.sin(at * Math.PI * 8) * (1 - at) * cs * 0.09; }
     if (this.alert) {
-      const a = 1 - at * at;
-      for (const c of this.alert.lost) { const [x, y] = this.mid(c); g.globalAlpha = 0.3 * a; this.tile(x, y, side, C.broken); g.globalAlpha = 1; this.cross(x, y, cs * 0.14, fade(C.broken, 0.9 * a)); }
+      const a = Math.min(1, at * 4);   // the lost tiles stay marked until he moves
+      for (const c of this.alert.lost) { const [x, y] = this.mid(c); g.globalAlpha = 0.5 * a; this.tile(x, y, side, C.broken); g.globalAlpha = 1; this.cross(x, y, cs * 0.14, fade(C.broken, 0.9 * a)); }
     }
 
+    this.trail();
     l.bowls.forEach((c, i) => {
       const a = arrive(c); if (!i || a <= 0) return;
       const [x0, y] = this.mid(c), x = x0 + (this.alert?.cell === c ? shake : 0);
@@ -169,7 +182,7 @@ export class Board {
       g.beginPath(); g.arc(x, y, r * 0.82, 0, TAU); this.stroke('rgba(255,255,255,.55)', r * 0.09);
       g.globalAlpha = 1;
       if (next) { g.beginPath(); g.arc(x, y, cs * 0.44 * z, 0, TAU); this.stroke(mix(col, '#ffffff', 0.15), cs * 0.055); }
-      this.text(i + 1, x, y, cs * 0.36 * Math.min(1, z), last ? '#6E4A2E' : '#ffffff');
+      this.text(i + 1, x, y, cs * 0.36 * Math.min(1, z), last ? '#6E4A2E' : '#ffffff', last ? null : mix(col, '#000000', 0.42));
     });
     if (this.alert && this.alert.cell !== null) { const [x, y] = this.mid(this.alert.cell); g.beginPath(); g.arc(x + shake, y, cs * 0.44, 0, TAU); this.stroke(fade(C.broken, 0.9 * (1 - at)), cs * 0.07); }
 
@@ -183,7 +196,7 @@ export class Board {
   stroke(c, w) { const { g } = this; g.strokeStyle = c; g.lineWidth = w; g.stroke(); }
   line(p) { const { g } = this; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); }
   cross(x, y, d, c) { const { g } = this; g.beginPath(); g.moveTo(x - d, y - d); g.lineTo(x + d, y + d); g.moveTo(x + d, y - d); g.lineTo(x - d, y + d); this.stroke(c, this.cs * 0.07); }
-  text(s, x, y, px, c) { const { g } = this; g.font = `600 ${px}px Fredoka, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = c; const m = g.measureText(s); g.fillText(s, x, y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }
+  text(s, x, y, px, c, edge) { const { g } = this; g.font = `600 ${px}px Fredoka, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = c; const m = g.measureText(s); y += (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; if (edge) { g.strokeStyle = edge; g.lineWidth = px * 0.17; g.strokeText(s, x, y + px * 0.03); } g.fillText(s, x, y); }
 
   /** The slack thread through the tiles from link [from] to [to]: a run per stretch, a tube cuts it. */
   wool(from, to) {
@@ -238,7 +251,7 @@ export class Board {
   ball(ent) {
     const { g, cs, walk } = this, l = walk.level, p = (walk.path.length - 1) / (l.cells - 1);
     const im = p < 0.15 ? this.tidy : this.messy, [x, y] = this.mid(l.bowls[0]), r = cs * (0.34 - 0.12 * p) * pop(clamp((ent - 0.72) / 0.28));
-    if (r <= 0) return;
+    if (r <= 0 || !this.grown) return;   // under Pistache until he goes
     g.fillStyle = fade(C.ink, 0.12); g.beginPath(); g.ellipse(x, y + r * 0.85, r * 0.95, r * 0.35, 0, 0, TAU); g.fill();
     if (!ready(im)) { this.disc(x, y, r, C.yarn); return; }
     g.save(); g.translate(x, y); g.rotate(-this.grown * 14 * Math.PI / 180); g.drawImage(im, -r * 1.2, -r * 1.2, r * 2.4, r * 2.4); g.restore();
@@ -252,6 +265,16 @@ export class Board {
     g.beginPath(); g.arc(x, y, r * 0.68, 0, TAU); this.stroke(C.cardDark, cs * 0.05);
     g.beginPath(); g.arc(x, y, r * 0.86, 0, TAU); this.stroke(col, cs * 0.07);
   }
+  /** The way being shown, on the floor and under the bowls. Through a tube it stops at one end and goes on at the other. */
+  trail() {
+    const { g, cs, cue, walk } = this, tr = cue?.trail; if (!tr || !tr.length || this.winAt) return;
+    const l = walk.level, way = cue.count ? tr : [walk.head, ...tr], ghost = this.paw;
+    if (this.pawLine) { this.line(this.pawLine.pts); this.stroke(fade(C.path, 0.6 * this.pawLine.a), cs * 0.16); }
+    g.setLineDash([cs * 0.02, cs * 0.14]); g.beginPath();
+    way.forEach((c, i) => { const [x, y] = this.mid(c); if (i && l.adjacent(way[i - 1], c)) g.lineTo(x, y); else g.moveTo(x, y); });
+    if (!ghost) this.stroke('#D98A12', cs * 0.075);
+    g.setLineDash([]);
+  }
   marks(pulse) {
     const { g, cs, cue } = this; if (!cue || this.winAt) return;
     if (cue.wrong !== null && cue.wrong !== undefined) {
@@ -259,19 +282,15 @@ export class Board {
       g.beginPath(); g.arc(x, y, cs * 0.42, 0, TAU); this.stroke(C.broken, cs * 0.07); this.cross(x, y, cs * 0.17, C.broken);
     }
     const tr = cue.trail || [], bowls = this.walk.level.bowls;
-    if (tr.length > 1) {
-      const pts = tr.map((c) => this.mid(c));
-      if (!cue.count && bowls.includes(tr[tr.length - 1])) { const a = pts[pts.length - 2], b = pts[pts.length - 1]; pts[pts.length - 1] = [b[0] + (a[0] - b[0]) * 0.42, b[1] + (a[1] - b[1]) * 0.42]; }
-      g.setLineDash([cs * 0.02, cs * 0.14]); this.line(pts); this.stroke(fade(C.gold, 0.9), cs * 0.07); g.setLineDash([]);
-      if (cue.count) tr.forEach((c, i) => { if (!i || bowls.includes(c)) return; const [x, y] = this.mid(c); this.disc(x, y, cs * 0.22, '#fff'); this.disc(x, y, cs * 0.19, C.gold); this.text(i + 1, x, y, cs * 0.24, '#5A3A28'); });
-    }
+    if (cue.count) tr.forEach((c, i) => { if (!i || bowls.includes(c)) return; const [x, y] = this.mid(c); this.disc(x, y, cs * 0.24, '#fff'); this.disc(x, y, cs * 0.2, C.gold); this.text(i + 1, x, y, cs * 0.24, '#5A3A28'); });
     if (cue.next === null || cue.next === undefined) return;
-    const [x, y] = this.mid(cue.next), on = bowls.includes(cue.next);
+    const [x, y] = this.mid(cue.next), on = bowls.includes(cue.next), r = cs * ((on ? 0.44 : 0.4) + 0.05 * pulse);
     if (!on) { this.disc(x, y, cs * 0.52, fade(C.gold, 0.2)); this.disc(x, y, cs * 0.3, 'rgba(255,255,255,.9)'); }
-    g.beginPath(); g.arc(x, y, cs * ((on ? 0.44 : 0.4) + 0.05 * pulse), 0, TAU); this.stroke(C.gold, cs * 0.09);
+    g.beginPath(); g.arc(x, y, r, 0, TAU); this.stroke('#C27A0E', cs * 0.12); this.stroke(C.gold, cs * 0.075);
+    if (this.paw) return;   // the paw points at it already
     const ty = y - cs * 0.46 + pulse * cs * 0.06, w = cs * 0.17, hh = cs * 0.2;
     g.beginPath(); [[0, hh], [-w, 0], [-w * 0.45, 0], [-w * 0.45, -hh * 0.7], [w * 0.45, -hh * 0.7], [w * 0.45, 0], [w, 0]].forEach(([dx, dy], i) => i ? g.lineTo(x + dx, ty + dy) : g.moveTo(x + dx, ty + dy)); g.closePath();
-    this.stroke(fade(C.ink, 0.25), cs * 0.05); g.fillStyle = C.gold; g.fill();
+    this.stroke('#C27A0E', cs * 0.06); g.fillStyle = C.gold; g.fill();
   }
   kitten(t, still, ent) {
     const { g, cs, walk } = this, a = pop(clamp((ent - 0.72) / 0.28)); if (a <= 0 || !ready(this.faces)) return;
@@ -290,7 +309,7 @@ export class Board {
     const u = still ? 0.72 : ((t - this.pawAt) % ms) / ms;
     const down = clamp(u / 0.14), e = clamp((u - 0.2) / 0.58), sl = e * e * (3 - 2 * e), up = clamp((u - 0.88) / 0.12), at = sl * len, i = Math.min(Math.floor(at), len - 1), f = at - i;
     const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f;
-    if (sl > 0) { this.line([...pts.slice(0, i + 1), [x, y]]); this.stroke(fade(C.path, 0.6 * (1 - up)), cs * 0.16); }
+    this.pawLine = sl > 0 ? { pts: [...pts.slice(0, i + 1), [x, y]], a: 1 - up } : null;   // drawn under the bowls at the next frame
     const ring = clamp((u - 0.1) / 0.18);
     if (ring > 0 && ring < 1) { g.beginPath(); g.arc(pts[0][0], pts[0][1], cs * (0.2 + 0.34 * ring), 0, TAU); this.stroke(`rgba(255,255,255,${0.9 * (1 - ring)})`, cs * 0.07); }
     const air = Math.max(1 - down, up), s = cs * (0.7 + 0.24 * air) / 100;
