@@ -52,7 +52,7 @@ def page(lang):
     levels = "".join(f'<button type="button" data-id="{k}" style="--c:{c}">{mini(n, line)}{f(words[w])}<small id="n-{k}"></small></button>' for (k, w), (c, n, line) in zip(KINDS, LEVELS))
     how = "\n".join(f'<li style="--c:{BOWL[i]}">{f(x)}</li>' for i, x in enumerate(t["how"]))
     ideas = "\n".join(f'<li><svg viewBox="0 0 52 52" aria-hidden="true">{IDEA[k]}</svg><span><b>{f(a)}</b><br>{f(b[0].upper() + b[1:])}</span></li>' for k, a, b in t["ideas"])
-    tips = "\n".join(f"<li><b>{f(a)}</b>{f(b)}</li>" for a, b in t["tips"])
+    tips = "\n".join(f"<li><b>{f(a)}</b> {f(b)}</li>" for a, b in t["tips"])
     apple = f' <a class="btn quiet" href="{APPLE}">{f(t["get_ios"])}</a>' if APPLE_LIVE else ""
     faq = "\n".join(f"<div><h3>{f(q)}</h3>\n<p>{f(a)}</p></div>" for q, a in t["qa"])
     out = f'''<!doctype html>
@@ -96,7 +96,7 @@ def page(lang):
 {PLANT}{PHOTO}
 <header class="top">
 <a class="mark" href="{up}{t["home"]}"><img src="{up}icon-96.png" alt="" width="30" height="30">Zipstache</a>
-<nav class="langs" aria-label="Language">{langs}</nav>
+<nav class="langs" aria-label="{f(t["tongue"])}">{langs}</nav>
 </header>
 <main class="stage" id="game">
 <div class="say">
@@ -109,8 +109,8 @@ def page(lang):
 <p class="sr" id="desc"></p>
 <p class="word"><i aria-hidden="true"></i><span id="word" role="status">{f(t["lead"])}</span></p>
 <span class="sr" id="where" aria-live="assertive"></span>
-<div class="tools">{tool("undo", "#8CC4F2;--d:#5C93C2")}{tool("restart", "#AEDF78;--d:#7DAD4B")}{tool("hint", "#C9BAEE;--d:#9684C9")}<div class="tool t"><i id="clock">0:00</i>{f(t["time"])}</div></div>
-<div class="more"><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button><button type="button" class="link" id="first" data-id="1" hidden>{f(t["first"])}</button><button type="button" class="link" id="solution" hidden>{f(words["solution"])}</button><a class="link" data-store href="{e(store("top"))}"><img src="{up}icon-96.png" alt="" width="24" height="24">{f(t["inapp"])}</a></div>
+<div class="tools">{tool("undo", "#8CC4F2;--d:#5C93C2;--o:#D6E3E6;--p:#C6CFCD")}{tool("restart", "#AEDF78;--d:#7DAD4B;--o:#DFECC4;--p:#CBD5AE")}{tool("hint", "#C9BAEE;--d:#9684C9;--o:#E6DEEA;--p:#D1C8D4")}<div class="tool t"><i id="clock">0:00</i>{f(t["time"])}</div></div>
+<div class="more"><button type="button" class="btn" id="retry" hidden>{f(words["retry"])}</button><button type="button" class="pill" id="first" data-id="1" hidden>{f(t["first"])}</button><button type="button" class="pill" id="solution" hidden>{f(words["solution"])}</button><a class="link" data-store href="{e(store("top"))}"><img src="{up}icon-96.png" alt="" width="24" height="24">{f(t["inapp"])}</a></div>
 <noscript><p class="word">{f(t["noscript"])}</p></noscript>
 </div>
 </main>
@@ -126,6 +126,7 @@ def page(lang):
 <h2>{f(t["more_h"])}</h2>
 <p>{f(t["more_p"])}</p>
 <div class="levels">{levels}</div>
+<div class="nums" id="nums" hidden></div>
 </section>
 <section class="card what">
 <div>
@@ -151,8 +152,8 @@ def page(lang):
 {tips}
 </ul>
 </section>
-<section class="card app">
-<img src="{art}art/places.webp" alt="{f(t["app_p"])}" width="690" height="900" loading="lazy">
+<section class="card app{" both" if APPLE_LIVE else ""}">
+<img src="{art}art/places.webp" alt="{f(t["places"])}" width="760" height="940" loading="lazy">
 <div>
 <h2>{f(t["app_h"])}</h2>
 <p>{f(t["app_p"])}</p>
@@ -174,12 +175,13 @@ def page(lang):
 <div id="confetti" aria-hidden="true"></div>
 <button type="button" id="won-close" aria-label="{f(words["close"])}">{svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button>
 <div class="night">
-<div class="scene" aria-hidden="true"><div class="rays"></div><div class="floor"></div><div class="ring"></div><div class="pist"><i></i></div><canvas id="won-photo"></canvas></div>
+<div class="sky" aria-hidden="true"><div class="rays"></div></div>
+<div class="scene" aria-hidden="true"><div class="floor"></div><div class="ring"></div><div class="pist"><i></i></div><canvas id="won-photo"></canvas></div>
 <div class="told">
 <h2 id="won-title" tabindex="-1" autofocus></h2>
 <div class="chips"><span id="won-time"></span><span id="won-extra"></span></div>
 <div class="acts">
-<div id="won-app"><p class="app-line">{f(words["more"])}</p><a class="btn" href="{e(store("win"))}">{f(t["get"])}</a></div>
+<div id="won-app"><p class="app-line">{f(words["more"])}</p><a class="btn" href="{e(store("win"))}" data-win="{e(store("win"))}" data-level="{e(store("level"))}">{f(t["get"])}</a></div>
 <button type="button" class="btn" id="won-next"></button>
 <button type="button" class="btn quiet" id="won-share">{f(words["share"])}</button>
 </div>

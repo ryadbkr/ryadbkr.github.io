@@ -19,24 +19,24 @@ const KEY = 'zipstache-play';
 const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
 const num = (x) => (Number.isFinite(+x) && +x >= 0 ? +x : 0);
 function read() {
-  let m = {};
-  try { m = plain(JSON.parse(localStorage.getItem(KEY))); } catch { /* a private window, or another page's crumbs */ }
+  let raw, m = {};
+  try { raw = localStorage.getItem(KEY); } catch { return null; }   // no storage here: the visit remembers
+  try { m = plain(JSON.parse(raw)); } catch { /* another page's crumbs */ }
   const done = {}, path = {};
   for (const [k, v] of Object.entries(plain(m.done))) done[k] = { ms: num(plain(v).ms), h: plain(v).h ? 1 : 0, t: plain(v).t ? 1 : 0 };
   for (const [k, v] of Object.entries(plain(m.path))) if (Array.isArray(plain(v).p)) path[k] = { p: v.p, ms: num(v.ms), h: v.h ? 1 : 0, s: num(v.s) };
   return { done, path };
 }
-let memory = read();
+let memory = read() || { done: {}, path: {} };
 /** Another tab may have written since: its wins and its other walks are kept, only this tab's walk is ours. */
 function keep() {
   const there = read(), mine = memory.path[id];
-  memory.done = { ...there.done, ...memory.done };
-  memory.path = there.path;
+  if (there) { memory.done = { ...there.done, ...memory.done }; memory.path = there.path; }
   if (mine) memory.path[id] = mine; else delete memory.path[id];
   for (const k of Object.keys(memory.path)) if (kind(k) === 'day' && k < before(today, DAYS)) delete memory.path[k];
   try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* the visit remembers */ }
 }
-addEventListener('storage', (e) => { if (e.key === KEY) { memory.done = { ...read().done, ...memory.done }; picker(); } });
+addEventListener('storage', (e) => { if (e.key === KEY) { memory.done = { ...read()?.done, ...memory.done }; picker(); } });
 
 /* ---------- the grids ---------- */
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -46,7 +46,9 @@ const format = (x, o) => new Intl.DateTimeFormat(lang, o).format(dayOf(x));
 const kind = (x) => (/^\d{4}-\d\d-\d\d$/.test(x) ? 'day' : /^[123]$/.test(x) ? 'learn' : 'more');
 const known = (x) => kind(x) !== 'day' ? /^([123]|[emh]([1-9]|[12]\d|30))$/.test(x) : x <= today && x >= before(today, DAYS);
 const nameOf = (x) => kind(x) === 'learn' ? say('learnTitle', { n: x }) : kind(x) === 'more' ? `${say(KINDS[x[0]])} ${x.slice(1)} / ${MORE}` : format(x, { weekday: 'long', day: 'numeric', month: 'long' });
-const openOf = (k) => { for (let n = 1; n <= MORE; n++) if (!memory.done[k + n]) return k + n; return null; };
+/** The next grid of a level not solved yet, after number [from] and round to the first. */
+const openOf = (k, from = 0) => { for (let i = 0; i < MORE; i++) { const x = k + ((from + i) % MORE + 1); if (!memory.done[x] && x !== k + from) return x; } return null; };
+const nextOf = (x) => openOf(x[0], +x.slice(1));
 const pastOpen = () => { for (let n = 1; n <= DAYS; n++) if (!memory.done[before(today, n)]) return before(today, n); return null; };
 let today = iso(new Date());
 
@@ -89,21 +91,24 @@ async function open(next, { focus = false } = {}) {
   if (mine !== ticket) return;
   level = l; walk = Walk.start(level);
   const saved = memory.path[id];
-  if (saved) for (const c of saved.p.slice(1)) { if (!(c >= 0 && c < level.cells)) break; const [w, r] = walk.move(c); if (r !== 'Extended') break; walk = w; }
+  if (saved) for (const c of saved.p.slice(1)) { if (!Number.isInteger(c) || c < 0 || c >= level.cells) break; const [w, r] = walk.move(c); if (r !== 'Extended') break; walk = w; }
   spent = saved && walk.path.length > 1 ? saved.ms : 0;
-  helped = !!saved?.h; slips = saved?.s || 0; hint = 0; idle = false; shown = false;
+  helped = !!(saved?.h || memory.done[id]?.h); slips = saved?.s || 0; hint = 0; idle = false; shown = false;
   $('#board').removeAttribute('aria-busy'); $('#retry').hidden = true;
   $('#desc').textContent = describe(); $('#where').textContent = '';
   board.open(walk); refresh(); picker();
-  try { history.replaceState(null, '', id === today ? location.pathname : `?d=${id}`); } catch { /* a frame that keeps its address */ }
+  address();
   if (focus) $('#board').focus({ preventScroll: true });
 }
+/** The page's address names the grid, so a reload or a copied link comes back to it. */
+function address() { try { history.replaceState(null, '', id === today ? location.pathname : `?d=${id}`); } catch { /* a frame that keeps its address */ } }
 function lostGrid(why) {
   failed = why; walk = null; board.clear();
   $('#board').removeAttribute('aria-busy');
   for (const b of ['undo', 'restart', 'hint']) $(`#${b}`).disabled = true;
   $('#solution').hidden = true; $('#word').textContent = say(why); $('.word').classList.remove('guide');
-  const wanted = id; $('#retry').hidden = why !== 'fail'; $('#retry').onclick = () => open(wanted);
+  const wanted = id, r = $('#retry');
+  r.hidden = false; r.textContent = say(why === 'fail' ? 'retry' : 'next'); r.onclick = () => open(why === 'fail' ? wanted : openOf('m') || 'm1');
 }
 
 /** The finger or the mouse is on [cell]. */
@@ -172,6 +177,7 @@ function words(cue) {
   if (walk.solved) return say(shown ? 'shown' : helped || slips ? 'won' : 'perfect');
   if (note) return note;
   const k = walk.path.length;
+  if (k === 1 && !cue && novice() && id === today) return say('goal');
   if (cue?.wrong != null) return say('wrong');
   if (hint) return say('hint');
   if (k === 1 && cue) return say(mouse.matches ? 'start_mouse' : 'start');
@@ -192,7 +198,9 @@ function refresh() {
   $('.word').classList.toggle('guide', !!cue && !note);
   $('#game').classList.toggle('won', walk.solved && !shown);
   off('undo', walk.path.length < 2 || walk.solved || shown); off('restart', walk.path.length < 2);
-  off('hint', walk.solved || shown); off('solution', walk.solved || shown);
+  off('hint', walk.solved || shown);
+  // The solution was shown: the same place offers what comes next.
+  const on = kind(id) === 'more' ? nextOf(id) : pastOpen(); $('#solution').textContent = say(shown && on ? 'next' : 'solution'); off('solution', shown ? !on : walk.solved);
   clearTimeout(idleTimer);
   if (guiding() && !walk.solved && !idle) idleTimer = setTimeout(() => { idle = true; refresh(); }, id === '1' || walk.path.length === 1 ? 2500 : 6000);
   watch();
@@ -209,7 +217,7 @@ function syncDay() {
   clearTimeout(midnight); midnight = setTimeout(syncDay, Math.min(36e5, new Date().setHours(24, 0, 1, 0) - Date.now()));
   const now = iso(new Date()); if (now === today) return;
   const was = today; today = now;
-  if (id === was && !(walk && walk.path.length > 1)) open(today); else picker();
+  if (id === was && !(walk && walk.path.length > 1)) open(today); else { picker(); if (walk) address(); }
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (since) { spent = clock(); since = 0; if (!walk.solved) save(); } return; }
@@ -228,7 +236,8 @@ $('#restart').onclick = () => {
 };
 $('#hint').onclick = askHint;
 $('#solution').onclick = () => {
-  if (!walk || walk.solved || shown) return;
+  if (shown) { const on = kind(id) === 'more' ? nextOf(id) : pastOpen(); return on && open(on); }
+  if (!walk || walk.solved) return;
   if (since) { spent = clock(); since = 0; }
   helped = shown = true; hint = 0; note = null; walk = walk.backTo(walk.path[walk.right - 1]); memory.path[id] = { p: [level.bowls[0]], ms: 0, h: 1, s: 0 }; keep();
   board.show(walk); board.locked = true; refresh();
@@ -242,7 +251,7 @@ function describe() {
   const s = [say('size', { n: level.n }), ...level.bowls.map((c, i) => `${say('posBowl', { n: i + 1 })}: ${place(c)}`)];
   for (const [a, b] of level.walls) s.push(say('wallAt', { a: place(a), b: place(b) }));
   for (const [a, b] of level.tubes) s.push(say('tubeAt', { a: place(a), b: place(b) }));
-  if (level.rooms) s.push(say('rooms'));
+  if (level.rooms) { s.push(say('rooms')); for (let r = 0; r <= Math.max(...level.rooms); r++) s.push(`${say('roomNo', { n: r + 1 })}: ${level.rooms.flatMap((x, c) => x === r ? [`${level.row(c) + 1}-${level.col(c) + 1}`] : []).join(', ')}`); }
   return `${s.join('. ')}. ${say('keys')}`;
 }
 const STEP = { ArrowUp: [-1, 0, 'up'], ArrowDown: [1, 0, 'down'], ArrowLeft: [0, -1, 'west'], ArrowRight: [0, 1, 'right'] };
@@ -253,6 +262,8 @@ function heard() {
   const line = [refused, place(at), b >= 0 ? say('posBowl', { n: b + 1 }) : '', level.rooms ? say('roomNo', { n: level.rooms[at] + 1 }) : '', free.length ? say('free', { x: free.join(', ') }) : say('stuck')].filter(Boolean).join('. ');
   $('#where').textContent = $('#where').textContent === line ? `${line}\u00a0` : line;   // the same words twice are said twice
 }
+// On the board, the keyboard's own line speaks; elsewhere, Pistache's.
+$('#board').addEventListener('focus', () => $('#word').setAttribute('aria-live', 'off')); $('#board').addEventListener('blur', () => $('#word').setAttribute('aria-live', 'polite'));
 $('#board').addEventListener('keydown', (e) => {
   if (!walk || walk.solved || board.locked || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (!$('#undo').disabled) $('#undo').click(); refused = ''; return heard(); }
@@ -286,12 +297,16 @@ function picker() {
   for (const x of 'emh') { let n = 0; for (let i = 1; i <= MORE; i++) if (memory.done[x + i]) n++; $(`#n-${x}`).textContent = `${n} / ${MORE}`; $(`#n-${x}`).style.setProperty('--p', n / MORE); }
   $('#tag').textContent = id && id !== today ? nameOf(id) : ''; $('#tag').hidden = !id || id === today;
   $('#solution').hidden = !(k === 'day' && id !== today) && k !== 'more';
-  $('#first').hidden = !novice() || id !== today;
+  const small = ['1', '2', '3'].find((x) => !memory.done[x]), begun = small && small !== '1';
+  $('#first').hidden = !small || id !== today || !(novice() || begun); if (small) { $('#first').dataset.id = small; $('#first').textContent = begun ? nameOf(small) : say('first'); }
+  // A level being played shows its thirty numbers.
+  const nums = $('#nums'); nums.hidden = k !== 'more';
+  if (k === 'more' && nums.dataset.k !== id[0]) { nums.dataset.k = id[0]; nums.replaceChildren(...Array.from({ length: MORE }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id[0] + (i + 1); b.textContent = i + 1; return b; })); picker(); }
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-id]'); if (!b) return;
   syncDay();
-  const x = b.dataset.id, next = x === 'today' ? today : KINDS[x] ? (kind(id) === 'more' && id[0] === x && !walk?.solved ? id : openOf(x) || `${x}1`) : x;
+  const x = b.dataset.id, next = x === 'today' ? today : KINDS[x] ? (kind(id) !== 'more' || id[0] !== x ? openOf(x) || `${x}1` : walk?.solved || shown ? nextOf(id) || `${x}1` : id) : x;
   if (next !== id || walk?.solved || failed) open(next);
   if (b.closest('.below')) $('#game').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
 });
@@ -318,11 +333,14 @@ function celebrate(ms) {
   $('#won-extra').textContent = n > 1 ? say('streak', { n }) : helped ? '' : say('nohint'); $('#won-extra').hidden = !$('#won-extra').textContent;
   // What comes next: the learning grids lead to today's, a level to its next grid, a day to the last one missed.
   const left = ['2', '3'].filter((x) => x > id && !memory.done[x]);
-  const to = k === 'learn' ? left[0] || (memory.done[today] ? openOf('e') : today) : k === 'more' ? openOf(id[0]) || (memory.done[today] ? pastOpen() : today) : !memory.done[today] ? today : pastOpen() || openOf('m');
+  const to = k === 'learn' ? left[0] || (memory.done[today] ? openOf('e') : today) : k === 'more' ? nextOf(id) || (memory.done[today] ? pastOpen() : today) : !memory.done[today] ? today : pastOpen() || openOf('m');
   const next = $('#won-next'); next.hidden = !to;
   if (to) { next.textContent = say(to === today ? 'nextToday' : to === before(today, 1) ? 'nextPast' : 'next'); next.onclick = () => { won.close(); open(to, { focus: true }); }; }
-  const sell = day && !apple; $('#won-app').hidden = !sell; $('#won-share').hidden = !day;
+  // The app is offered after a day's grid, and at every fifth grid of a level.
+  const count = Object.keys(memory.done).filter((x) => kind(x) === 'more').length, sell = !apple && (day || k === 'more' && count % 5 === 0);
+  const buy = $('#won-app a'); buy.href = day ? buy.dataset.win : buy.dataset.level; $('#won-app').hidden = !sell; $('#won-share').hidden = !day;
   next.className = sell ? 'btn quiet' : 'btn';
+  $('.acts').classList.toggle('two', !!to && day);
   $('#won-wait').hidden = id !== today;
   if (id === today) { const m = Math.max(1, Math.round((new Date(new Date().setHours(24, 0, 0, 0)) - Date.now()) / 6e4)); $('#won-wait').textContent = say('nextIn', { t: m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min` }); }
   $('#won-share').onclick = () => share(ms);

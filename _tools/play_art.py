@@ -33,11 +33,11 @@ row = Image.new("RGBA", (P * 3, P))
 for i, p in enumerate(ps):
     p = rs(p, round(p.width * k), round(p.height * k)); row.alpha_composite(p, (i * P + (P - p.width) // 2, P - p.height - round(P * .02)))
 save(row, "jump.webp", 80)
-# The keys' pictures, the app's own; the icon for the home screen; four places of the app (its store picture, below the title).
+# The keys' pictures, the app's own; the icon for the home screen; four places of the app (the store pictures' own cards).
 for n in ("undo", "restart", "hint"): save(rs(Image.open(R + f"ic2d_{n}.webp").convert("RGBA"), 132, 132), f"{n}.webp")
 icon = Image.open(APP + "/art/icon/src/gen_2026-11-11_gapless.png").convert("RGB")
 for k in (192, 512): icon.resize((k, k), Image.LANCZOS).quantize(256, dither=1).save(f"{OUT}/art/icon-{k}.png", optimize=True)
-if len(sys.argv) > 2: save(Image.open(sys.argv[2]).convert("RGB").crop((0, 424, 1080, 1832)).resize((690, 900), Image.LANCZOS), "places.webp", 80)
+save(Image.open(APP + "/tools/web_play/places.webp").convert("RGBA"), "places.webp", 80)
 from fontTools import subset
 for f in ("fredoka_semibold", "nunito_medium", "nunito_extrabold"):
     a = f"{APP}/shared/src/androidMain/res/font/{f}.ttf"; b = f"{OUT}/fonts/{f}.woff2"

@@ -113,7 +113,8 @@ export class Board {
     this.draw(t, still);
     // Something always breathes while a walk is on (the next bowl, his eyes); asked not to, the board is a picture.
     if (this.winAt && t - this.winAt > 1300 && this.grown === goal) return;
-    if (!still || this.alert && !this.alert.lost.length) { if (this.grown === goal && !this.alert && !this.winAt && !this.paw && t - this.openedAt > 900) setTimeout(() => this.wake(), 33); else this.wake(); }
+    const calmed = !this.alert || this.alert.lost.length && t - this.alert.at > this.alert.ms;
+    if (!still || !calmed) { if (this.grown === goal && calmed && !this.winAt && !this.paw && t - this.openedAt > 900) setTimeout(() => this.wake(), 33); else this.wake(); }
   }
 
   draw(t, still) {
@@ -165,7 +166,7 @@ export class Board {
     let shake = 0, at = 1;
     if (this.alert) { at = (t - this.alert.at) / this.alert.ms; if (at >= 1) { at = 1; if (!this.alert.lost.length) this.alert = null; } else if (!still) shake = Math.sin(at * Math.PI * 8) * (1 - at) * cs * 0.09; }
     if (this.alert) {
-      const a = Math.min(1, at * 4);   // the lost tiles stay marked until he moves
+      const a = still ? 1 : Math.min(1, at * 4);   // the lost tiles stay marked until he moves
       for (const c of this.alert.lost) { const [x, y] = this.mid(c); g.globalAlpha = 0.5 * a; this.tile(x, y, side, C.broken); g.globalAlpha = 1; this.cross(x, y, cs * 0.14, fade(C.broken, 0.9 * a)); }
     }
 
@@ -188,6 +189,8 @@ export class Board {
 
     this.marks(pulse);
     this.kitten(t, still, ent);
+    // The wrong step's cross, a badge on the tile's corner: never under his face.
+    if (this.cue && this.cue.wrong !== null && this.cue.wrong !== undefined && !this.winAt) { const [x0, y0] = this.mid(this.cue.wrong), x = x0 + cs * 0.3, y = y0 - cs * 0.3; this.disc(x, y, cs * 0.21, '#fff'); this.disc(x, y, cs * 0.17, C.broken); this.cross(x, y, cs * 0.065, '#fff'); }
     if (this.paw && !this.winAt) this.ghost(t, still);
   }
 
@@ -279,13 +282,13 @@ export class Board {
     const { g, cs, cue } = this; if (!cue || this.winAt) return;
     if (cue.wrong !== null && cue.wrong !== undefined) {
       const [x, y] = this.mid(cue.wrong); this.disc(x, y, cs * 0.46, fade(C.broken, 0.18));
-      g.beginPath(); g.arc(x, y, cs * 0.42, 0, TAU); this.stroke(C.broken, cs * 0.07); this.cross(x, y, cs * 0.17, C.broken);
+      g.beginPath(); g.arc(x, y, cs * 0.42, 0, TAU); this.stroke(C.broken, cs * 0.07);
     }
     const tr = cue.trail || [], bowls = this.walk.level.bowls;
-    if (cue.count) tr.forEach((c, i) => { if (!i || bowls.includes(c)) return; const [x, y] = this.mid(c); this.disc(x, y, cs * 0.24, '#fff'); this.disc(x, y, cs * 0.2, C.gold); this.text(i + 1, x, y, cs * 0.24, '#5A3A28'); });
+    if (cue.count) tr.forEach((c, i) => { if (bowls.includes(c)) return; const [x, y] = this.mid(c); if (!i) return; this.disc(x, y, cs * 0.24, '#fff'); this.disc(x, y, cs * 0.2, C.gold); this.text(i + 1, x, y, cs * 0.24, '#5A3A28'); });
     if (cue.next === null || cue.next === undefined) return;
     const [x, y] = this.mid(cue.next), on = bowls.includes(cue.next), r = cs * ((on ? 0.44 : 0.4) + 0.05 * pulse);
-    if (!on) { this.disc(x, y, cs * 0.52, fade(C.gold, 0.2)); this.disc(x, y, cs * 0.3, 'rgba(255,255,255,.9)'); }
+    if (!on) { this.disc(x, y, cs * 0.52, fade(C.gold, 0.2)); this.disc(x, y, cs * 0.3, 'rgba(255,255,255,.9)'); if (cue.count) { this.disc(x, y, cs * 0.2, C.gold); this.text(1, x, y, cs * 0.24, '#5A3A28'); } }
     g.beginPath(); g.arc(x, y, r, 0, TAU); this.stroke('#C27A0E', cs * 0.12); this.stroke(C.gold, cs * 0.075);
     if (this.paw) return;   // the paw points at it already
     const ty = y - cs * 0.46 + pulse * cs * 0.06, w = cs * 0.17, hh = cs * 0.2;
