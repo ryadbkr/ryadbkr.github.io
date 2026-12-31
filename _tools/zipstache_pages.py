@@ -177,10 +177,11 @@ def sitemap():
     urls += [f'  <url>\n    <loc>{SITE}/Zipstache/{x["path"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n{alts}  </url>\n' for x in L.values()]
     play = "".join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{SITE}/Zipstache/{x["path"]}"/>\n' for k, x in P.items())
     play += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/Zipstache/play/"/>\n'
-    urls += [f'  <url>\n    <loc>{SITE}/Zipstache/{x["path"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n{play}  </url>\n' for x in P.values()]
+    play += f'    <xhtml:link rel="alternate" hreflang="pt" href="{SITE}/Zipstache/{P["pt-BR"]["path"]}"/>\n'
+    urls += [f'  <url>\n    <loc>{SITE}/Zipstache/{x["path"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n{play}    <image:image><image:loc>{SITE}/Zipstache/play/og-{k}.jpg</image:loc></image:image>\n  </url>\n' for k, x in P.items()]
     urls += [f"  <url>\n    <loc>{SITE}/{p}</loc>\n  </url>\n" for p in ("flags-ink/", "DominoChain/", "lockstep/")]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
-        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(urls) + "</urlset>\n")
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(urls) + "</urlset>\n")
 
 
 if __name__ == "__main__":

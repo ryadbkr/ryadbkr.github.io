@@ -4,7 +4,7 @@ cut by the app's engine with tools/web_play/dump.sh in the app's repo; then node
 import html, io, json, os
 import segno
 from play_texts import P
-from zipstache_pages import APPLE, FLOOR, PLAY, ROOT, SITE, num
+from zipstache_pages import APPLE, FLOOR, PLAY, ROOT, SITE, UPDATED, num
 APPLE_LIVE = False      # the App Store button: only once the page answers there
 e = lambda s: html.escape(s, quote=True)
 BOWL = ["#3FC25E;--d:#2D8C44", "#3FA0F0;--d:#2D73AD", "#9B6BF5;--d:#704DB0", "#FDBE3E;--d:#B6892D"]
@@ -39,13 +39,16 @@ def page(lang):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": ["VideoGame", "WebApplication"], "@id": url + "#game", "name": "Zipstache", "url": url, "description": t["desc"], "inLanguage": lang,
          "image": f"{SITE}/Zipstache/play/og-{lang}.jpg", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
-         "playMode": "SinglePlayer", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+         "playMode": "https://schema.org/SinglePlayer", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
          "author": {"@type": "Organization", "name": "Ink Learning Studios", "url": f"{SITE}/"}},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
+        {"@type": "WebPage", "@id": url, "url": url, "name": t["title"].split(" | ")[0], "description": t["desc"], "inLanguage": lang, "datePublished": "2026-12-31", "dateModified": UPDATED,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/Zipstache/play/og-{lang}.jpg", "width": 1200, "height": 630}, "mainEntity": {"@id": url + "#game"}, "breadcrumb": {"@id": url + "#path"}, "isPartOf": {"@type": "WebSite", "name": "Ink Learning Studios", "url": f"{SITE}/"}},
+        {"@type": "BreadcrumbList", "@id": url + "#path", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
         {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q.replace("{floor}", floor), "acceptedAnswer": {"@type": "Answer", "text": a.replace("{floor}", floor)}} for q, a in t["qa"]]}]}
     alts = "\n".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}/Zipstache/{x["path"]}">' for k, x in P.items())
     cur = lambda k: ' aria-current="page"' if k == lang else ""
     alts += f'\n<link rel="alternate" hreflang="pt" href="{SITE}/Zipstache/{P["pt-BR"]["path"]}">'
+    others = "\n".join(f'<meta property="og:locale:alternate" content="{x["og"]}">' for k, x in P.items() if k != lang)
     langs = "".join(f'<a href="{up}{x["path"]}" hreflang="{k}" lang="{k}" aria-label="{x["label"]}"{cur(k)}>{x["short"]}</a>' for k, x in sorted(P.items()))
     tool = lambda k, c: f'<button type="button" class="tool" id="{k}" style="--c:{c}"><i><img src="{art}art/{k}.webp" alt="" width="42" height="42"></i>{f(t[k])}</button>'
     tabs = f'<button type="button" data-id="today">{f(t["today"])} <small id="date"></small></button>' + "".join(f'<button type="button" data-id="{k}">{f(words[w])}</button>' for k, w in KINDS)
@@ -66,7 +69,11 @@ def page(lang):
 <link rel="canonical" href="{url}">
 {alts}
 <link rel="alternate" hreflang="x-default" href="{SITE}/Zipstache/play/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="keywords" content="{f(t["keys"])}">
+<meta name="author" content="Ink Learning Studios">
+<meta name="application-name" content="Zipstache">
+<meta name="apple-mobile-web-app-title" content="Zipstache">
 <meta name="theme-color" content="#F8F1DE">
 <link rel="icon" type="image/png" sizes="96x96" href="{up}icon-96.png">
 <link rel="apple-touch-icon" href="{up}icon-180.png">
@@ -74,6 +81,7 @@ def page(lang):
 <meta property="og:site_name" content="Zipstache">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t["og"]}">
+{others}
 <meta property="og:title" content="{f(t["title"])}">
 <meta property="og:description" content="{f(t["desc"])}">
 <meta property="og:url" content="{url}">
@@ -82,6 +90,9 @@ def page(lang):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{f(t["shot"])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{f(t["title"])}">
+<meta name="twitter:description" content="{f(t["desc"])}">
+<meta name="twitter:image" content="{SITE}/Zipstache/play/og-{lang}.jpg">
 <link rel="preload" href="{art}fonts/fredoka_semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{art}art/faces.webp" as="image">
 <link rel="modulepreload" href="{art}engine.js">
@@ -138,7 +149,7 @@ def page(lang):
 </ol>
 <p>{f(t["how_p"])}</p>
 </div>
-<figure><img src="{art}art/example.webp" alt="{f(t["shot"])}" width="680" height="702" loading="lazy"><figcaption>{f(t["what_cap"])}</figcaption></figure>
+<figure><img src="{art}art/example.webp" alt="{f(t["solved_alt"])}" width="680" height="702" loading="lazy"><figcaption>{f(t["what_cap"])}</figcaption></figure>
 </section>
 <section class="card">
 <h2>{f(t["ideas_h"])}</h2>

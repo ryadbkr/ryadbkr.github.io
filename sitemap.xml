@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ryadboubaker.com/</loc>
     <lastmod>2026-12-31</lastmod>
@@ -35,6 +35,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/jouer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/play/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/play/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ryadboubaker.com/Zipstache/pt-br/jogar/"/>
+    <image:image><image:loc>https://ryadboubaker.com/Zipstache/play/og-pt-BR.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ryadboubaker.com/Zipstache/fr/jouer/</loc>
@@ -43,6 +45,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/jouer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/play/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/play/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ryadboubaker.com/Zipstache/pt-br/jogar/"/>
+    <image:image><image:loc>https://ryadboubaker.com/Zipstache/play/og-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ryadboubaker.com/Zipstache/play/</loc>
@@ -51,6 +55,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ryadboubaker.com/Zipstache/fr/jouer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryadboubaker.com/Zipstache/play/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryadboubaker.com/Zipstache/play/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ryadboubaker.com/Zipstache/pt-br/jogar/"/>
+    <image:image><image:loc>https://ryadboubaker.com/Zipstache/play/og-en.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ryadboubaker.com/flags-ink/</loc>

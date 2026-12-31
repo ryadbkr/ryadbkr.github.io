@@ -1,0 +1,29 @@
+# After a push: waits for the site to answer, checks the playable pages, then tells Bing and the other IndexNow engines.
+# (Google does not take part: it reads sitemap.xml, declared in Search Console.) The key is public by design.
+name: Site check and IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["Zipstache/**", "index.html", "sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      S: https://ryadboubaker.com
+      K: 17267233dd9b554f03d8f9514d4f3e5a
+    steps:
+      - name: The site answers
+        run: |
+          sleep 60
+          for i in $(seq 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$S/$K.txt")" = 200 ] && break; sleep 15; done
+          bad=0
+          for p in "$K.txt" sitemap.xml robots.txt Zipstache/play/ Zipstache/fr/jouer/ Zipstache/pt-br/jogar/ Zipstache/ Zipstache/fr/ Zipstache/pt-br/ Zipstache/play/play.js Zipstache/play/more.json Zipstache/play/og-pt-BR.jpg "Zipstache/play/daily/$(date -u +%Y-%m).json"; do
+            c=$(curl -s -o /tmp/x -w '%{http_code} %{size_download}' "$S/$p") || true; echo "$c $p"; case "$c" in 200*) ;; *) bad=1;; esac
+          done
+          curl -s "$S/Zipstache/pt-br/jogar/" | grep -E '<title>|canonical|<h1' ; exit $bad
+      - name: IndexNow
+        run: |
+          curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "{\"host\":\"ryadboubaker.com\",\"key\":\"$K\",\"urlList\":[\"$S/Zipstache/play/\",\"$S/Zipstache/fr/jouer/\",\"$S/Zipstache/pt-br/jogar/\",\"$S/Zipstache/\",\"$S/Zipstache/fr/\",\"$S/Zipstache/pt-br/\"]}"

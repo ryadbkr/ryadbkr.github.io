@@ -46,7 +46,7 @@ export class Board {
       if (!this.walk || this.locked || e.button > 0 || !e.isPrimary) return;
       const c = this.at(e, false);
       if (c === null) return;
-      e.preventDefault();
+      e.preventDefault(); canvas.focus({ preventScroll: true });
       canvas.setPointerCapture(e.pointerId);
       last = c; press(c);
     });
